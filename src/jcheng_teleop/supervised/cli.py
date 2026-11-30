@@ -19,7 +19,7 @@ from ..core.profile import load_binding, load_profile, resolve_profile
 from .authorization import SupervisedAuthorization, SupervisedError
 from .preflight import run_preflight
 
-PINNED_CONTRACT = "sha256:8bc92d18a503ec54db443596eec232b5117f4c6d510f7493d4e107b93a5d3358"
+PINNED_CONTRACT = "sha256:d2185f4036e1c246c51d916c98c601811b7b9f458abeb770a9f7dab36e972027"
 
 
 def build_parser() -> argparse.ArgumentParser:

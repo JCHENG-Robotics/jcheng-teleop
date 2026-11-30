@@ -6,6 +6,12 @@ All notable changes to this project are documented here. Format based on
 
 ## [Unreleased]
 
+- Adopted `jcheng-interfaces` v0.5.0 (2026-11-30): the capability pin moves
+  to `>=0.5,<0.6` with the v0.5.0 contract hash in the manifest, tests and the
+  status-only surface. The `intent_source` class is admitted; the teleop
+  manifest stays `offline` until the M2 runtime is admitted. No runtime or
+  behaviour change.
+
 ### Changed
 
 - Adopted `jcheng-interfaces` v0.3.0 (2026-11-29): the capability pin moves to

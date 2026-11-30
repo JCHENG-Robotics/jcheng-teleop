@@ -1,7 +1,7 @@
 # Acceptance report — jcheng-teleop
 
 > Status: **pass** as of 2026-11-30 for the M0 design and the M1 ROS-free core
-> (L1 / in-process L2). Version 0.3.0, pin `jcheng-interfaces` v0.3.0; commit
+> (L1 / in-process L2). Version 0.3.0, pin `jcheng-interfaces` v0.5.0; commit
 > `ca5584b`, tag `v0.3.0`.
 > M1 is not hardware evidence; M2+ remains unverified. The current suite is 218
 > tests (111 at the M1 snapshot) and includes the post-M1 offline surfaces.
@@ -38,7 +38,7 @@ hardware.
 | Repository gate | `bash scripts/check_repo_gate.sh` | L0 | pass | `evidence/20261126_m1_core/gate.txt` |
 | M0 document tests | `python3 -m pytest tests` | L0/L1 | pass | `evidence/20261126_m0_design/pytest.txt` |
 | M1 unit and in-process L2 tests | `python3 -m pytest tests` | L1/L2 | pass (111 tests at the M1 snapshot; 218 current, 2026-11-30) | `evidence/20261126_m1_core/pytest.txt` |
-| Contract pin (v0.3.0) | `pytest tests/test_contract.py` | L0 | pass | `capability.yaml`; `tests/test_contract.py` |
+| Contract pin (v0.5.0) | `pytest tests/test_contract.py` | L0 | pass | `capability.yaml`; `tests/test_contract.py` |
 | Status-only loopback | `pytest tests/test_status_only.py` | L1 | pass (3 tests; idle sample, no intent/stop route) | `tests/test_status_only.py`; `docs/STATUS_API.md` |
 | 2/5/6-DoF profile fixtures | `pytest tests/test_profile.py::test_2_5_6_dof_profiles_resolve` | L1 | pass | `evidence/20261126_m1_core/profiles.txt` |
 | Deterministic trace | `pytest tests/test_runner_determinism.py`; CLI twice | L1/L2 | pass | `evidence/20261126_m1_core/determinism.txt`; `cli_trace_sha256.txt` |
@@ -53,8 +53,8 @@ hardware.
 
 | Claim | Level | Evidence |
 |---|---|---|
-| The repository is an L3 capability with `hardware_access: none` and `safety.class: offline`; the manifest keeps an empty runtime because the `ros2_ws/` publisher is test-only and the `intent_source` class is not approved | L0 | `capability.yaml`; `tests/test_contract.py`; [docs/M2_CLOSEOUT.md](docs/M2_CLOSEOUT.md) |
-| The capability pin and contract hash match interfaces v0.3.0 | L0 | `capability.yaml`; `tests/test_contract.py` |
+| The repository is an L3 capability with `hardware_access: none` and `safety.class: offline`; the manifest keeps an empty runtime because the `ros2_ws/` publisher is test-only and the M2 runtime is not admitted | L0 | `capability.yaml`; `tests/test_contract.py`; [docs/M2_CLOSEOUT.md](docs/M2_CLOSEOUT.md) |
+| The capability pin and contract hash match interfaces v0.5.0 | L0 | `capability.yaml`; `tests/test_contract.py` |
 | The status-only loopback entry point serves an idle status sample with no intent, stop or motion route | L1 | `tests/test_status_only.py`; `docs/STATUS_API.md` |
 | The M0 document set, links and full M0–M9 roadmap exist | L0 | gate; `tests/test_contract.py` |
 | The nine module responsibilities, dependencies, interfaces and lifecycles are recorded | L0 | `docs/ARCHITECTURE.md`; `docs/TELEOP_CORE.md` |
