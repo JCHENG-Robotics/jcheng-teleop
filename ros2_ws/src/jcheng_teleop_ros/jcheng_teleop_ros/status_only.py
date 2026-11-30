@@ -6,8 +6,9 @@ publisher. It never imports rclpy, never publishes `TeleopCommand` and never
 commands motion. A missing input is reported as stale, never as ready.
 
 The status-only surface is not a production teleop runtime: the operator input
-adapter and the lease handoff are still out of scope until the `intent_source`
-class is approved in `jcheng-interfaces`.
+adapter and the lease handoff remain out of scope. The `intent_source` class is
+admitted in `jcheng-interfaces`, but the teleop manifest stays offline until the
+M2 runtime is admitted.
 """
 
 from __future__ import annotations
@@ -22,7 +23,7 @@ from .status import status_payload
 from .status_server import StatusServer
 
 CONTRACT_HASH = (
-    "sha256:8bc92d18a503ec54db443596eec232b5117f4c6d510f7493d4e107b93a5d3358"
+    "sha256:d2185f4036e1c246c51d916c98c601811b7b9f458abeb770a9f7dab36e972027"
 )
 LIMITATIONS = [
     "read-only status; no lease, intent or motion authority",

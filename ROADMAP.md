@@ -1,6 +1,6 @@
 # jcheng-teleop roadmap
 
-> Status: **v0.3.0** as of 2026-11-30, pin `jcheng-interfaces` v0.3.0. M0 design
+> Status: **v0.3.0** as of 2026-11-30, pin `jcheng-interfaces` v0.5.0. M0 design
 > is approved. The M1 ROS-free core and CLI are accepted at L1/in-process L2.
 > M2 is In progress; the system teleop intake, ROS runtime subscriber, teleop
 > ROS publisher (merged to `main`, Jazzy default) and test-only simulation
@@ -24,7 +24,7 @@
 
 | Item | State | Evidence |
 |---|---|---|
-| Repository admission (`capability.yaml`, L3) | Complete (2026-11-26); pin `jcheng-interfaces` `>=0.3,<0.4` (2026-11-29); `.github` taxonomy updated to v0.3.0; the `intent_source` class (P-006) is proposed, not approved | `capability.yaml`; `tests/test_contract.py`; [docs/M2_CLOSEOUT.md](docs/M2_CLOSEOUT.md) |
+| Repository admission (`capability.yaml`, L3) | Complete (2026-11-26); pin `jcheng-interfaces` `>=0.5,<0.6` (2026-11-30); `.github` taxonomy updated to v0.3.0; the `intent_source` class is admitted in interfaces 0.5.0, while the teleop manifest stays offline until M2 | `capability.yaml`; `tests/test_contract.py`; [docs/M2_CLOSEOUT.md](docs/M2_CLOSEOUT.md) |
 | M0 ecosystem audit, architecture, contract proposals | Complete (delivery/approved, 2026-11-26); Round 2 APPROVE WITH CHANGES; operator approved | `evidence/20261126_m0_design/`; [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) |
 | Research and dependency review | Complete (2026-11-26) | [docs/DEPENDENCY_REVIEW.md](docs/DEPENDENCY_REVIEW.md) |
 | ROS-free teleop core, virtual/keyboard/JSONL/gamepad mapping, CLI | Complete (2026-11-26); L1/in-process L2 accepted | `evidence/20261126_m1_core/`; `tests/` |
@@ -497,9 +497,9 @@ scope and contract; industrial claims wait for separate certification work.
 
 ## Dependencies
 
-- `jcheng-interfaces` `>=0.3,<0.4`; contract hash
-  `sha256:8bc92d18a503ec54db443596eec232b5117f4c6d510f7493d4e107b93a5d3358`
-  (adopted 2026-11-29). A later change requires a new tag, a regenerated
+- `jcheng-interfaces` `>=0.5,<0.6`; contract hash
+  `sha256:d2185f4036e1c246c51d916c98c601811b7b9f458abeb770a9f7dab36e972027`
+  (adopted 2026-11-30). A later change requires a new tag, a regenerated
   manifest and matching consumer updates.
 - `jcheng-system` gateway/lease/arbiter API `>=0.1,<0.2` as declared; the
   repository is currently `0.3.0-dev0`, so the range must be reconciled before
