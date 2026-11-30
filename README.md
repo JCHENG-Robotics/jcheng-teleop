@@ -1,7 +1,8 @@
 # jcheng-teleop
 **English** | [简体中文](README.zh-CN.md)
 
-> Status: **Experimental** as of 2026-11-26. Version 0.3.0.
+> Status: **Experimental** as of 2026-11-30. Version 0.3.0, pin
+> `jcheng-interfaces` v0.3.0 (2026-11-29).
 > M0 design is approved. The M1 ROS-free core and CLI are implemented and
 > covered by L1 and in-process L2 tests; M1 is accepted at that level. M2 is
 > In progress: the mock system intake/ROS subscriber and the teleop ROS
@@ -15,7 +16,8 @@
 > M4 has started: input replay, command wire-projection replay, anomaly scan,
 > quality metrics and benchmark JSONL export run offline over recorded
 > captures; LeRobot export is blocked on the learning dataset contract. M5
-> has a loopback-only read-only teleop status API; the studio panel and its
+> has a status-only loopback entry point (`jcheng_teleop_status`, 2026-11-27)
+> and a read-only teleop status API; the studio panel and its
 > opt-in system stop live in `jcheng-studio`. M6 is In progress at the offline
 > authorization/preflight stage; hardware streaming and stop confirmation are
 > missing. M7 has the offline data side: correction provenance and a
@@ -54,7 +56,7 @@ calls `ExecuteMotion` and never sends a servo or motor command.
 |---|---|
 | Layer | L3 capability (`capability.yaml`) |
 | Inputs | Normalized input samples from a device-free source (virtual/keyboard/JSONL/gamepad mapping) or an operator-side adapter (M1 onward); read-only robot, safety and lease state from the system layer (M2 onward) |
-| Outputs | Bounded action intent to an in-process mock gateway (M1); reserved `TeleopCommand` on `/jcheng/intent/teleop` from the test-only ROS publisher, domain 42 (M2, branch); capture packages outside git (M3 onward). The core package alone leaves nothing |
+| Outputs | Bounded action intent to an in-process mock gateway (M1); reserved `TeleopCommand` on `/jcheng/intent/teleop` from the test-only ROS publisher, domain 42 (M2, on `main`); a status-only loopback `GET /v1/status` sample (M5); capture packages outside git (M3 onward). The core package alone leaves nothing |
 | Motion authority | None. The system gateway, lease, arbiter and safety supervisor remain authoritative |
 | Hardware access | `none` (`capability.yaml`); no robot device and no operator input device is opened here |
 | Owned devices | None. A physical gamepad, keyboard, wheel, pendant or leader arm is operator-side and outside the capability boundary. M1 provides device-free mapping and tests; the OS device driver stays operator-side. |
@@ -104,6 +106,9 @@ jcheng-teleop/
 
 - Python 3.10 or newer (CI uses 3.12), `PyYAML` 6.0+ at runtime, `pytest` 7.4+
   for tests. CI pins `pytest==8.3.4` and `PyYAML==6.0.2`.
+- Contract pin: `jcheng-interfaces` `>=0.3,<0.4` (hash `8bc92d…`) adopted
+  2026-11-29. `TeleopCommand` usage stays reserved/test-only; the manifest keeps
+  `class: offline` until the `intent_source` class is approved and tagged.
 - No ROS installation is required for M1. ROS 2 Jazzy is the default for the M2
   publisher (`ros2_ws/src/jcheng_teleop_ros`), validated in a `ros:jazzy`
   container. The ArmPi robot still runs Humble; the Humble build record is kept
@@ -136,16 +141,20 @@ against an in-process mock gateway. Neither touches a robot or opens a device.
 | M0 document set, links, manifest and static no-device scan pass | Verified (L0/L1, 2026-11-26) | `evidence/20261126_m0_design/`; `tests/` |
 | M1 ROS-free core: conditioning, mapping, deadman, session, mock gateway | Partially verified (L1, 2026-11-26; M1 acceptance pending) | `evidence/20261126_m1_core/`; `tests/` |
 | M1 deterministic trace and no-device boundary | Partially verified (L1/L2 in-process, 2026-11-26; acceptance pending) |
-| M2 ROS 2 intent publisher (mock) | Partially verified (Jazzy/Humble build, 2026-11-26) | `ros2_ws/src/jcheng_teleop_ros/README.md`; `evidence/20261126_m2_ros/` | `evidence/20261126_m1_core/`; `tests/test_runner_determinism.py` |
+| M2 ROS 2 intent publisher (mock) | Partially verified (Jazzy default, Humble compatibility build, 2026-11-28) | `ros2_ws/src/jcheng_teleop_ros/README.md`; `evidence/20261126_m2_ros/` |
+| Status-only loopback entry point (`jcheng_teleop_status`) | Verified (L1, 2026-11-27; 3 tests) | `docs/STATUS_API.md`; `tests/test_status_only.py` |
+| Contract pin `jcheng-interfaces` `>=0.3,<0.4` | Verified (L0, 2026-11-29) | `capability.yaml`; `tests/test_contract.py` |
+| Current suite (post-M1 surfaces included) | 218 tests pass (L0/L1, 2026-11-30) | `tests/`; `scripts/check_repo_gate.sh` |
 | Ecosystem audit and cross-repository contract gaps are recorded | Verified (L0, 2026-11-26) | [docs/INTEGRATION_CONTRACT.md](docs/INTEGRATION_CONTRACT.md); [docs/DEPENDENCY_REVIEW.md](docs/DEPENDENCY_REVIEW.md) |
 | Input conditioning, mapping, sessions and deadman behavior | Partially verified (L1, 2026-11-26; acceptance pending) | `tests/test_conditioning.py`, `test_deadman.py`, `test_session.py` |
-| Intent publication, lease gating and preemption | Unverified | Not implemented (M2); system consumer absent |
+| Intent publication, lease gating and preemption | Unverified | Test-only publisher and mock system intake exist; no production consumer or lease handshake |
 | Capture, replay and LeRobot export | Unverified | Not implemented (M3–M4) |
 | Hardware teleoperation | Unverified | No session authorized; no e-stop on the platform |
 
 Full report: [ACCEPTANCE.md](ACCEPTANCE.md). M0 design is approved. M1 tests
 pass at L1/in-process L2, but M1 acceptance is **Inconclusive** until the
-independent code review is re-run on a frozen artifact. M2 and hardware are
+independent code review is re-run on a frozen artifact. M2 is partial (test-only
+publisher, mock/simulation L3); M3–M9 have offline L1 surfaces only; hardware is
 unverified.
 
 ## Related repositories

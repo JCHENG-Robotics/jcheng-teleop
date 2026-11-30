@@ -1,20 +1,21 @@
 # jcheng-teleop roadmap
 
-> Status: **v0.3.0** as of 2026-11-26. M0 design is approved. The M1 ROS-free
-> core and CLI are accepted at L1/in-process L2. M2 is In progress; the system
-> teleop intake, ROS runtime subscriber, teleop ROS publisher and test-only
-> simulation bridge exist. M3 has started: the capture core (provenance,
-> non-blocking writer, seal/verify) records mock CLI runs, and the ROS harness
-> records labelled observation rows from the system telemetry tap. M4 has
-> input replay, command replay, metrics and benchmark export. M5 has the
-> read-only status API; the studio panel and system stop proxy are on the
-> studio side. M6 is In progress at the offline authorization/preflight stage;
-> hardware streaming and stop confirmation are still missing. M7 has the
-> offline data side: correction provenance and a mixed-source index; training,
-> rollout and evaluation are blocked. M8 has the offline authority model
-> (explicit modes/blend, takeover, coverage); timed trials are blocked. M9 has
-> the offline base-intent guard and the mobile-authority design; no `/cmd_vel`,
-> no mobile contract. No
+> Status: **v0.3.0** as of 2026-11-30, pin `jcheng-interfaces` v0.3.0. M0 design
+> is approved. The M1 ROS-free core and CLI are accepted at L1/in-process L2.
+> M2 is In progress; the system teleop intake, ROS runtime subscriber, teleop
+> ROS publisher (merged to `main`, Jazzy default) and test-only simulation
+> bridge exist. M3 has started: the capture core (provenance, non-blocking
+> writer, seal/verify) records mock CLI runs, and the ROS harness records
+> labelled observation rows from the system telemetry tap. M4 has input replay,
+> command replay, metrics and benchmark export. M5 has the status-only loopback
+> entry point and read-only status API; the studio panel and system stop proxy
+> are on the studio side. M6 is In progress at the offline
+> authorization/preflight stage; hardware streaming and stop confirmation are
+> still missing. M7 has the offline data side: correction provenance and a
+> mixed-source index; training, rollout and evaluation are blocked. M8 has the
+> offline authority model (explicit modes/blend, takeover, coverage); timed
+> trials are blocked. M9 has the offline base-intent guard and the
+> mobile-authority design; no `/cmd_vel`, no mobile contract. No
 > device or hardware path exists in this repository. The full M0–M9 path is
 > recorded here so that later milestones are not redesigned around today's
 > mock-only system.
@@ -23,14 +24,14 @@
 
 | Item | State | Evidence |
 |---|---|---|
-| Repository admission (`capability.yaml`, L3) | Complete (2026-11-26); `.github` taxonomy updated to v0.3.0; the `intent_source` class (P-006) is proposed, not approved | `capability.yaml`; `tests/test_contract.py`; [docs/M2_CLOSEOUT.md](docs/M2_CLOSEOUT.md) |
+| Repository admission (`capability.yaml`, L3) | Complete (2026-11-26); pin `jcheng-interfaces` `>=0.3,<0.4` (2026-11-29); `.github` taxonomy updated to v0.3.0; the `intent_source` class (P-006) is proposed, not approved | `capability.yaml`; `tests/test_contract.py`; [docs/M2_CLOSEOUT.md](docs/M2_CLOSEOUT.md) |
 | M0 ecosystem audit, architecture, contract proposals | Complete (delivery/approved, 2026-11-26); Round 2 APPROVE WITH CHANGES; operator approved | `evidence/20261126_m0_design/`; [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) |
 | Research and dependency review | Complete (2026-11-26) | [docs/DEPENDENCY_REVIEW.md](docs/DEPENDENCY_REVIEW.md) |
 | ROS-free teleop core, virtual/keyboard/JSONL/gamepad mapping, CLI | Complete (2026-11-26); L1/in-process L2 accepted | `evidence/20261126_m1_core/`; `tests/` |
-| System teleoperation intake and simulation teleoperation | In progress (M2); system intake/ROS subscriber merged; teleop publisher + L3 (domain 42 + 43 bridge) on `docs/m0-architecture`; the publisher is test-only, so the manifest stays `offline` until `intent_source` is approved. Production lease adapter and `TeleopState` missing | `docs/M2_CLOSEOUT.md`; `jcheng-system` `tests/test_teleop.py` |
+| System teleoperation intake and simulation teleoperation | In progress (M2); system intake/ROS subscriber merged; teleop publisher + L3 (domain 42 + 43 bridge) merged to `main`; the publisher is test-only, so the manifest stays `offline` until `intent_source` is approved. Production lease adapter and `TeleopState` missing | `docs/M2_CLOSEOUT.md`; `jcheng-system` `tests/test_teleop.py` |
 | Episode capture, provenance and time sync | In progress (M3): capture core, provenance gate, non-blocking writer, seal/verify, CLI and ROS-harness recording, labelled observation rows and the session-close event landed. Mock acceptance met: 30 × 60 s valid captures and a storage-fault stop drill. Media, a simulation/hardware episode set and cross-stream time sync remain open | `evidence/20261126_m3_capture/`; `docs/DATA_COLLECTION.md` |
 | Offline replay, quality evaluation and LeRobot export | In progress (M4): input replay, command-payload capture + wire-projection replay, anomalies, basic quality metrics and benchmark JSONL export landed. LeRobot v3 export is blocked on the learning dataset contract and the absolute-position action gap | `evidence/20261126_m4_replay/` |
-| Studio teleoperation panel | Complete in the studio (M5): read-only status API here; studio v0.8.0 panel + opt-in system stop (`evidence/20261126_teleop_panel/`) | [docs/STATUS_API.md](docs/STATUS_API.md) |
+| Studio teleoperation panel | Complete in the studio (M5): status-only loopback entry point + read-only status API here; studio v0.8.0 panel + opt-in system stop (`evidence/20261126_teleop_panel/`) | [docs/STATUS_API.md](docs/STATUS_API.md) |
 | Leader-arm and supervised hardware teleoperation | In progress (M6, offline prerequisites); `jcheng.teleop.authorization.v1` + `jcheng-teleop-preflight` implemented and tested; hardware blocked by the system streaming executor (B2), wire v0.2 (B3), stop confirmation (B9) and no e-stop | [docs/M6_PLAN.md](docs/M6_PLAN.md); `evidence/20261126_m6_preflight/` |
 | Hybrid demonstration/policy data and SmolVLA loop | In progress (M7, offline data side); correction provenance and a mixed-source index (`jcheng.teleop.dataset.v1`) are implemented; training, policy rollout, takeover and evaluation are blocked on M6 and the learning contract | [docs/M7_PLAN.md](docs/M7_PLAN.md); `evidence/20261126_m7_mixed/` |
 | Shared autonomy and human-in-the-loop correction | In progress (M8, offline model); the authority state machine, explicit blend, takeover/correction linkage and coverage report are implemented; runtime takeover timing, capture emission and policy trials are blocked | [docs/M8_PLAN.md](docs/M8_PLAN.md); `evidence/20261127_m8_authority/` |
@@ -41,11 +42,11 @@
 | Milestone | Scope | State | Exit criterion | Evidence |
 |---|---|---|---|---|
 | M0 | Admission, architecture, contract and dependency review, M1 plan | Complete (approved 2026-11-26) | Document set, research record, proposals, gate and review pass; operator approved; commit/tag remains an explicit request | `evidence/20261126_m0_design/` |
-| M1 | ROS-free deterministic core, virtual/keyboard/JSONL/gamepad mapping, profile mapping, safety state machine, in-process mock gateway | Complete (2026-11-26); L1/in-process L2 accepted | 111 tests pass; no DDS, device, recording or hardware | `evidence/20261126_m1_core/` |
-| M2 | System mock + simulation teleoperation across robot profiles | In progress (system intake + ROS subscriber + teleop publisher + ArmPi/Gate-2/PiPER X mock L3 on canonical domain 42 + Jazzy/Humble build; PiPER X canonical profile pending) | Lease/deadman/preemption/stop proven end-to-end in mock and simulation; no hardware | `jcheng-system` `tests/test_teleop.py`; `docs/TELEOP-INTAKE.md` |
+| M1 | ROS-free deterministic core, virtual/keyboard/JSONL/gamepad mapping, profile mapping, safety state machine, in-process mock gateway | Complete (2026-11-26); L1/in-process L2 accepted | 111 tests at M1 acceptance (218 on current `main`); no DDS, device, recording or hardware | `evidence/20261126_m1_core/` |
+| M2 | System mock + simulation teleoperation across robot profiles | In progress (system intake + ROS subscriber + teleop publisher merged to `main`, Jazzy default / Humble compatibility + ArmPi/Gate-2/PiPER X mock L3 on canonical domain 42; PiPER X canonical profile pending) | Lease/deadman/preemption/stop proven end-to-end in mock and simulation; no hardware | `jcheng-system` `tests/test_teleop.py`; `docs/TELEOP-INTAKE.md` |
 | M3 | Episode capture, time synchronization, provenance and quality gate | In progress; the recorder, provenance gate, non-blocking writer, seal/verify, observation rows and the mock 30-episode/storage-fault drills are done. Media, a simulation/hardware capture set and action/observation time-sync validation remain | 30 complete episodes, 0 simulation-as-hardware labels, recorder cannot block stop | `evidence/20261126_m3_capture/`; `docs/DATA_COLLECTION.md` |
 | M4 | Offline replay, anomaly detection and LeRobot v3 export | In progress; input replay, command-payload/wire-projection replay, anomalies, basic metrics and benchmark JSONL export are implemented. LeRobot v3 export is blocked on the learning contract and the absolute-position action gap | Byte-identical replay; benchmark scores; LeRobot round-trip equality | `evidence/20261126_m4_replay/` |
-| M5 | Studio teleoperation panel and session UX | In progress; the read-only status contract and loopback server are implemented; the studio panel, stale-state UX and stop wiring remain | Operator can observe input/lease/deadman state and stop; studio remains HTTP/WS only | [docs/STATUS_API.md](docs/STATUS_API.md) |
+| M5 | Studio teleoperation panel and session UX | In progress; the status-only loopback entry point and read-only status contract/server are implemented; the studio panel and stop are on the studio side; browser E2E not run | Operator can observe input/lease/deadman state and stop; studio remains HTTP/WS only | [docs/STATUS_API.md](docs/STATUS_API.md) |
 | M6 | Leader-arm and supervised hardware teleoperation | In progress; offline authorization and preflight are implemented. Hardware is blocked: streaming executor, position/gripper wire, stop confirmation, no e-stop, PiPER X canonical profile | Authorized L5 session with bus-verified stop and no unattended motion | [docs/M6_PLAN.md](docs/M6_PLAN.md); `evidence/20261126_m6_preflight/` |
 | M7 | Hybrid autonomous grasp + human demonstration + SmolVLA loop | In progress (offline data side); mixed-source index and correction provenance implemented. Training, rollout under a non-teleop lease, takeover and pre-registered evaluation are blocked | Mixed-source dataset, policy evaluation and human takeover evidence | [docs/M7_PLAN.md](docs/M7_PLAN.md); `evidence/20261126_m7_mixed/` |
 | M8 | Shared autonomy, policy takeover and correction demonstrations | In progress (offline model); explicit authority modes, blend, takeover/fault handling and coverage are implemented. Timed takeover trials, correction capture emission and policy scenarios are blocked | Authority handover is explicit, bounded and auditable | [docs/M8_PLAN.md](docs/M8_PLAN.md); `evidence/20261127_m8_authority/` |
@@ -467,14 +468,16 @@ scope and contract; industrial claims wait for separate certification work.
 
 ## Next
 
-1. **M1 acceptance review.** The M1 core and 111 tests are in place. Review
-   [ACCEPTANCE.md](ACCEPTANCE.md) and `evidence/20261126_m1_core/`.
-2. **M2 preparation (design and cross-repository review).** Review the system
-   teleoperation intake and simulation bridge proposals with the
-   system/simulation owners. M2 implementation does not start until those
-   proposals are accepted and B0/B1/B5/B11 are resolved.
-3. **M2 — system mock + simulation.** Execute only after the system-side
-   intake and simulation bridge are approved; no hardware.
+1. **Finalize M1 acceptance.** The M1 core and 111 tests are in place; the
+   independent code review must be re-run on a frozen artifact before M1 is
+   final. Review [ACCEPTANCE.md](ACCEPTANCE.md) and
+   `evidence/20261126_m1_core/`.
+2. **M2 closeout.** The teleop publisher is merged but test-only. The remaining
+   blockers are the `intent_source` class approval, a production gateway lease
+   adapter and the `TeleopState` surface; no hardware is requested at M2.
+3. **M3 — capture media and time sync.** Media recording, a simulation/hardware
+   episode set and cross-stream time-sync validation remain before the
+   30-episode acceptance can be claimed.
 
 ## Out of scope
 
@@ -494,20 +497,20 @@ scope and contract; industrial claims wait for separate certification work.
 
 ## Dependencies
 
-- `jcheng-interfaces` `>=0.2,<0.3`; contract hash
-  `sha256:afca22a42f7163e0351d185d5a8577b0b51f2f3da4b92278f161a4a7d2c35b1c`.
-  A v0.2 change requires a new tag, a regenerated manifest and matching
-  consumer updates.
+- `jcheng-interfaces` `>=0.3,<0.4`; contract hash
+  `sha256:8bc92d18a503ec54db443596eec232b5117f4c6d510f7493d4e107b93a5d3358`
+  (adopted 2026-11-29). A later change requires a new tag, a regenerated
+  manifest and matching consumer updates.
 - `jcheng-system` gateway/lease/arbiter API `>=0.1,<0.2` as declared; the
   repository is currently `0.3.0-dev0`, so the range must be reconciled before
   M2. The system layer remains the only motion origin.
 - `jcheng-simulation` `0.1.0` catalog and `/sim/*` surfaces, pinned by commit;
   the catalog schema is repository-local and Experimental.
-- `jcheng-learning` committed `0.1.0`; its `0.2.0` dataset contract and writer
-  are an uncommitted working tree, not a frozen dependency. `jcheng.dataset.v1`
-  is a proposal until merged and, if cross-repository, registered in
-  `jcheng-interfaces`.
-- `jcheng-studio` `0.7.0` for M5; `jcheng-benchmark` `0.1.0` for M4 scoring.
+- `jcheng-learning` `0.2.0` is committed; `jcheng.dataset.v1` is a
+  learning-local contract, not registered in `jcheng-interfaces`. The LeRobot
+  export remains blocked until the dataset contract is frozen cross-repository.
+- `jcheng-studio` `>=0.8` for M5 (the panel landed in 0.8.0; current 0.10.0);
+  `jcheng-benchmark` `0.1.0` for M4 scoring.
 - Real-robot work requires separate, explicit operator authorization per
   session and is never triggered by CI or unattended runs.
 
