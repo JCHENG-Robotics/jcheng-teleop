@@ -1,16 +1,18 @@
 # Acceptance report — jcheng-teleop
 
-> Status: **pass** as of 2026-11-26 for the M0 design and the M1 ROS-free core
-> (L1 / in-process L2). Version 0.3.0, commit `ca5584b`, tag `v0.3.0`.
-> M1 is not hardware evidence; M2+ remains unverified.
+> Status: **pass** as of 2026-11-30 for the M0 design and the M1 ROS-free core
+> (L1 / in-process L2). Version 0.3.0, pin `jcheng-interfaces` v0.3.0; commit
+> `ca5584b`, tag `v0.3.0`.
+> M1 is not hardware evidence; M2+ remains unverified. The current suite is 218
+> tests (111 at the M1 snapshot) and includes the post-M1 offline surfaces.
 > Operator: JerichoCheng approved the M0 design on 2026-11-26. Reviewer:
 > independent design review Round 1 REJECT; Round 2 APPROVE WITH CHANGES, no
 > blockers. M1 code review is recorded separately.
-> Scope: M0 architecture and M1 core. The M1 result is not hardware evidence;
-> M2+ and all robot behavior remain unverified. M2 has a test-only ROS
-> publisher and simulation L3 (ArmPi, Gate-2, PiPER X mock) but no input
-> device, capture, deployment or hardware session. No motion command reaches
-> a robot.
+> Scope: M0 architecture, M1 core, and the later offline L1 surfaces (capture,
+> replay, status API, supervised preflight, authority, base-intent guard). M2
+> has a test-only ROS publisher and simulation L3 (ArmPi, Gate-2, PiPER X mock)
+> but no input device, deployment or hardware session. No motion command
+> reaches a robot.
 > M0 reviewed content: `sha256:f8f6281d4b7e9168cd9d24d4716da668f3928309be821d8e7fe90b6a65f85e6c`
 > on branch `docs/m0-architecture`; no commit or tag was created (operator
 > action after approval).
@@ -35,14 +37,16 @@ hardware.
 |---|---|---|---|---|
 | Repository gate | `bash scripts/check_repo_gate.sh` | L0 | pass | `evidence/20261126_m1_core/gate.txt` |
 | M0 document tests | `python3 -m pytest tests` | L0/L1 | pass | `evidence/20261126_m0_design/pytest.txt` |
-| M1 unit and in-process L2 tests | `python3 -m pytest tests` | L1/L2 | pass (111 tests) | `evidence/20261126_m1_core/pytest.txt` |
+| M1 unit and in-process L2 tests | `python3 -m pytest tests` | L1/L2 | pass (111 tests at the M1 snapshot; 218 current, 2026-11-30) | `evidence/20261126_m1_core/pytest.txt` |
+| Contract pin (v0.3.0) | `pytest tests/test_contract.py` | L0 | pass | `capability.yaml`; `tests/test_contract.py` |
+| Status-only loopback | `pytest tests/test_status_only.py` | L1 | pass (3 tests; idle sample, no intent/stop route) | `tests/test_status_only.py`; `docs/STATUS_API.md` |
 | 2/5/6-DoF profile fixtures | `pytest tests/test_profile.py::test_2_5_6_dof_profiles_resolve` | L1 | pass | `evidence/20261126_m1_core/profiles.txt` |
 | Deterministic trace | `pytest tests/test_runner_determinism.py`; CLI twice | L1/L2 | pass | `evidence/20261126_m1_core/determinism.txt`; `cli_trace_sha256.txt` |
 | CLI virtual run | `jcheng-teleop --input virtual --ticks 20` | L2 | pass | `evidence/20261126_m1_core/cli_summary_1.txt` |
 | Independent design review | review agent / operator | L0 | Round 1 REJECT; Round 2 APPROVE WITH CHANGES; operator approved | `evidence/20261126_m0_design/review.md` |
 | Independent M1 code review | review agent | L1 | Round 1 REJECT; Round 2 APPROVE WITH CHANGES; six majors fixed; final re-review pending | `evidence/20261126_m1_core/review.md` |
-| Simulation / mock end-to-end | — | L3 | not applicable (no system intake/sim bridge) | — |
-| Replay of a real capture | — | L4 | not applicable (no capture) | — |
+| Simulation / mock end-to-end | test-only bridge + mock plant | L3 | recorded 2026-11-26; not re-run in this sync | `evidence/20261126_m2_ros/` |
+| Offline replay of recorded captures | `jcheng-teleop-replay` | L1/L4 | pass on mock/simulation captures; no hardware capture | `evidence/20261126_m4_replay/` |
 | Hardware | — | L5 | not applicable; no session authorized | — |
 
 ## 3. Verified claims
@@ -50,6 +54,8 @@ hardware.
 | Claim | Level | Evidence |
 |---|---|---|
 | The repository is an L3 capability with `hardware_access: none` and `safety.class: offline`; the manifest keeps an empty runtime because the `ros2_ws/` publisher is test-only and the `intent_source` class is not approved | L0 | `capability.yaml`; `tests/test_contract.py`; [docs/M2_CLOSEOUT.md](docs/M2_CLOSEOUT.md) |
+| The capability pin and contract hash match interfaces v0.3.0 | L0 | `capability.yaml`; `tests/test_contract.py` |
+| The status-only loopback entry point serves an idle status sample with no intent, stop or motion route | L1 | `tests/test_status_only.py`; `docs/STATUS_API.md` |
 | The M0 document set, links and full M0–M9 roadmap exist | L0 | gate; `tests/test_contract.py` |
 | The nine module responsibilities, dependencies, interfaces and lifecycles are recorded | L0 | `docs/ARCHITECTURE.md`; `docs/TELEOP_CORE.md` |
 | The ecosystem audit identifies the missing system consumer, discrete motion path and vendor executor limits | L0 | `docs/INTEGRATION_CONTRACT.md`; `docs/proposals/SYSTEM_TELEOP_INTAKE.md` |
@@ -119,8 +125,8 @@ hardware.
   no CAN read has established whether vendor feedback is a measurement.
 - The vendor executor accepts one-joint `JOINT_STEP` at about 5 commands/s;
   M6 hardware streaming is blocked.
-- `jcheng.dataset.v1` and its writer are an untracked learning working tree,
-  not a frozen contract.
+- `jcheng.dataset.v1` is committed in `jcheng-learning` v0.2.0 but is still a
+  learning-local contract, not registered in `jcheng-interfaces`.
 - The `.github` teleop admission change is on an unmerged branch.
 - No `LICENSE`; no third-party code was copied.
 
@@ -128,15 +134,16 @@ hardware.
 
 | Role | Name | Date |
 |---|---|---|
-| Operator | JerichoCheng | 2026-11-26 |
+| Operator | JerichoCheng | 2026-11-30 |
 | M0 reviewer | independent review (Round 2 APPROVE WITH CHANGES) | 2026-11-26 |
 | M0 design approval | JerichoCheng | 2026-11-26 |
 | M1 code review | independent review (Round 2 APPROVE WITH CHANGES; final re-review pending) | 2026-11-26 |
 | Commit/tag | operator action | pending |
 
 M0 design is approved. M1 is not yet accepted: its tests pass at L1/in-process
-L2, but the independent code review must be re-run on a frozen artifact. M2,
-M3–M5, M6 and all hardware remain unverified.
+L2, but the independent code review must be re-run on a frozen artifact. M3–M9
+have offline L1 evidence only; M2 (test-only publisher and mock/simulation L3)
+and all hardware remain unverified.
 
 ## 7. Machine-readable report
 
