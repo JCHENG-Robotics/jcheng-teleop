@@ -75,7 +75,7 @@ jcheng-teleop/
 
 - Python 3.10 或更高（CI 使用 3.12）；当前文档与门禁使用 `pytest` 7.4+ 和
   `PyYAML` 6.0+。CI 固定 `pytest==8.3.4` 与 `PyYAML==6.0.2`。
-- 契约 pin：`jcheng-interfaces` `>=0.5,<0.6`（哈希 `d2185f40…`），2026-11-29
+- 契约 pin：`jcheng-interfaces` `>=0.5,<0.6`（哈希 `d2185f40…`），2026-11-30
   采纳。`TeleopCommand` 的使用仍为预留/test-only。`intent_source` class 已在
   interfaces v0.5.0 中准入，但清单保持 `class: offline`，直到 M2 运行时被准入。
 - M0 不需要 ROS。M2 意图节点的默认工具链是 ROS 2 Jazzy，并在
@@ -111,7 +111,7 @@ CLI 只连接进程内 mock gateway；两者都不接触机器人，也不打开
 | 输入调理、映射、会话与 deadman 行为 | 部分验证（L1，2026-11-26；验收待定） | `tests/test_conditioning.py`、`test_deadman.py`、`test_session.py` |
 | M2 ROS 2 意图发布节点（mock） | 部分验证（Jazzy 默认、Humble 兼容构建，2026-11-28） | `ros2_ws/src/jcheng_teleop_ros/README.md`；`evidence/20261126_m2_ros/` |
 | status-only loopback 入口（`jcheng_teleop_status`） | 已验证（L1，2026-11-27；3 项测试） | `docs/STATUS_API.md`；`tests/test_status_only.py` |
-| 契约 pin `jcheng-interfaces` `>=0.5,<0.6` | 已验证（L0，2026-11-29） | `capability.yaml`；`tests/test_contract.py` |
+| 契约 pin `jcheng-interfaces` `>=0.5,<0.6` | 已验证（L0，2026-11-30） | `capability.yaml`；`tests/test_contract.py` |
 | 当前测试集（含 M1 之后各面） | 218 项通过（L0/L1，2026-11-30） | `tests/`；`scripts/check_repo_gate.sh` |
 | 意图发布、租约门控与抢占 | 未验证 | 仅 test-only publisher；生产消费端缺失 |
 | 采集、回放与 LeRobot 导出 | 未验证 | 未实现（M3–M4） |
