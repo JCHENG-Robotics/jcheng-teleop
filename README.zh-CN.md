@@ -1,8 +1,8 @@
 # jcheng-teleop
 **简体中文** | [English](README.md)
 
-> 状态：**实验性**，2026-11-30。版本 0.3.0，pin `jcheng-interfaces` v0.6.0
-> （2026-11-30）。
+> 状态：**实验性**，2026-12-01。版本 0.3.0，pin `jcheng-interfaces` v0.6.0
+> （2026-12-01）。
 > M0 设计已批准；M1 的 ROS-free 核心与 CLI 已实现，并有 L1 与进程内 L2 测试；
 > M1 已在 L1/进程内 L2 层面验收；M2 进行中：System 侧 mock teleop intake/ROS 订阅端与 Teleop ROS publisher 已落地；ArmPi、Gate-2 与 PiPER X mock 的 L3 已通过 canonical 域 42 runtime + 域 43 仿真桥运行，Jazzy 与 Humble 构建通过。PiPER X 仅用于仿真：不存在 CAN Profile、驱动桥或实机路径。M3 已启动：采集核心（provenance 门禁、非阻塞写入、封包校验）可记录 mock CLI 会话，ROS 演示采集器可从系统 telemetry tap 记录带标签的 observation 行；媒体、实机采集与 30-episode 验收尚未实现。M4 已启动：离线 input replay、command wire-projection replay、anomaly 扫描、质量指标与 benchmark JSONL 导出可用；LeRobot 导出受 learning dataset 契约阻塞。M5 已有 status-only loopback 入口（`jcheng_teleop_status`，2026-11-27）与只读 teleop 状态 API；studio 面板与其可选系统停止位于 `jcheng-studio`。M6 处于离线授权/preflight 阶段；硬件流式执行与停止确认仍缺失。M7 已有离线数据侧：纠错 provenance 与混合来源索引；训练与 rollout 仍被阻塞。M2 的 ROS 发布端是 test-only，因此 `capability.yaml` 在 `intent_source` class 获批前保持 `offline` 与空 runtime（见 `docs/M2_CLOSEOUT.md`）。M8 已有离线权威模型（显式模式/混合、接管、覆盖）；计时试验仍被阻塞。M9 已有离线 base intent 守卫与 mobile 权威设计；不发布 `/cmd_vel`，mobile 契约尚不存在。目前仍无输入设备访问、无租约适配器、无生产网关客户端。实体操作员输入适配器位于本仓库之外；无设备输入源
 > 与映射位于仓库内。运行中的机器人不会使用其中任何内容。
@@ -111,8 +111,8 @@ CLI 只连接进程内 mock gateway；两者都不接触机器人，也不打开
 | 输入调理、映射、会话与 deadman 行为 | 部分验证（L1，2026-11-26；验收待定） | `tests/test_conditioning.py`、`test_deadman.py`、`test_session.py` |
 | M2 ROS 2 意图发布节点（mock） | 部分验证（Jazzy 默认、Humble 兼容构建，2026-11-28） | `ros2_ws/src/jcheng_teleop_ros/README.md`；`evidence/20261126_m2_ros/` |
 | status-only loopback 入口（`jcheng_teleop_status`） | 已验证（L1，2026-11-27；3 项测试） | `docs/STATUS_API.md`；`tests/test_status_only.py` |
-| 契约 pin `jcheng-interfaces` `>=0.6,<0.7` | 已验证（L0，2026-11-30） | `capability.yaml`；`tests/test_contract.py` |
-| 当前测试集（含 M1 之后各面） | 218 项通过（L0/L1，2026-11-30） | `tests/`；`scripts/check_repo_gate.sh` |
+| 契约 pin `jcheng-interfaces` `>=0.6,<0.7` | 已验证（L0，2026-12-01） | `capability.yaml`；`tests/test_contract.py` |
+| 当前测试集（含 M1 之后各面） | 218 项通过（L0/L1，2026-12-01） | `tests/`；`scripts/check_repo_gate.sh` |
 | 意图发布、租约门控与抢占 | 未验证 | 仅 test-only publisher；生产消费端缺失 |
 | 采集、回放与 LeRobot 导出 | 未验证 | 未实现（M3–M4） |
 | 实机遥操作 | 未验证 | 未授权任何实机会话；平台无急停 |

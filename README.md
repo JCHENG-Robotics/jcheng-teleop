@@ -1,7 +1,7 @@
 # jcheng-teleop
 **English** | [简体中文](README.zh-CN.md)
 
-> Status: **Experimental** as of 2026-11-30. Version 0.3.0, pin
+> Status: **Experimental** as of 2026-12-01. Version 0.3.0, pin
 > `jcheng-interfaces` v0.6.0 (2026-12-01).
 > M0 design is approved. The M1 ROS-free core and CLI are implemented and
 > covered by L1 and in-process L2 tests; M1 is accepted at that level. M2 is
@@ -107,9 +107,9 @@ jcheng-teleop/
 - Python 3.10 or newer (CI uses 3.12), `PyYAML` 6.0+ at runtime, `pytest` 7.4+
   for tests. CI pins `pytest==8.3.4` and `PyYAML==6.0.2`.
 - Contract pin: `jcheng-interfaces` `>=0.6,<0.7` (hash `60e9afd2…`) adopted
-  2026-11-30. `TeleopCommand` usage stays reserved/test-only. The `intent_source` class is
-  admitted in interfaces v0.5.0, but the manifest keeps `class: offline` until
-  the M2 runtime is admitted.
+  2026-12-01. `TeleopCommand` usage stays reserved/test-only. The
+  `intent_source` class is admitted in interfaces v0.5.0, but the manifest
+  keeps `class: offline` until the M2 runtime is admitted.
 - No ROS installation is required for M1. ROS 2 Jazzy is the default for the M2
   publisher (`ros2_ws/src/jcheng_teleop_ros`), validated in a `ros:jazzy`
   container. The ArmPi robot still runs Humble; the Humble build record is kept
@@ -144,8 +144,8 @@ against an in-process mock gateway. Neither touches a robot or opens a device.
 | M1 deterministic trace and no-device boundary | Partially verified (L1/L2 in-process, 2026-11-26; acceptance pending) |
 | M2 ROS 2 intent publisher (mock) | Partially verified (Jazzy default, Humble compatibility build, 2026-11-28) | `ros2_ws/src/jcheng_teleop_ros/README.md`; `evidence/20261126_m2_ros/` |
 | Status-only loopback entry point (`jcheng_teleop_status`) | Verified (L1, 2026-11-27; 3 tests) | `docs/STATUS_API.md`; `tests/test_status_only.py` |
-| Contract pin `jcheng-interfaces` `>=0.6,<0.7` | Verified (L0, 2026-11-30) | `capability.yaml`; `tests/test_contract.py` |
-| Current suite (post-M1 surfaces included) | 218 tests pass (L0/L1, 2026-11-30) | `tests/`; `scripts/check_repo_gate.sh` |
+| Contract pin `jcheng-interfaces` `>=0.6,<0.7` | Verified (L0, 2026-12-01) | `capability.yaml`; `tests/test_contract.py` |
+| Current suite (post-M1 surfaces included) | 218 tests pass (L0/L1, 2026-12-01) | `tests/`; `scripts/check_repo_gate.sh` |
 | Ecosystem audit and cross-repository contract gaps are recorded | Verified (L0, 2026-11-26) | [docs/INTEGRATION_CONTRACT.md](docs/INTEGRATION_CONTRACT.md); [docs/DEPENDENCY_REVIEW.md](docs/DEPENDENCY_REVIEW.md) |
 | Input conditioning, mapping, sessions and deadman behavior | Partially verified (L1, 2026-11-26; acceptance pending) | `tests/test_conditioning.py`, `test_deadman.py`, `test_session.py` |
 | Intent publication, lease gating and preemption | Unverified | Test-only publisher and mock system intake exist; no production consumer or lease handshake |

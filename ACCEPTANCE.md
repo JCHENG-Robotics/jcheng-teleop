@@ -1,6 +1,6 @@
 # Acceptance report — jcheng-teleop
 
-> Status: **pass** as of 2026-11-30 for the M0 design and the M1 ROS-free core
+> Status: **pass** as of 2026-12-01 for the M0 design and the M1 ROS-free core
 > (L1 / in-process L2). Version 0.3.0, pin `jcheng-interfaces` v0.6.0; commit
 > `ca5584b`, tag `v0.3.0`.
 > M1 is not hardware evidence; M2+ remains unverified. The current suite is 218
@@ -37,7 +37,7 @@ hardware.
 |---|---|---|---|---|
 | Repository gate | `bash scripts/check_repo_gate.sh` | L0 | pass | `evidence/20261126_m1_core/gate.txt` |
 | M0 document tests | `python3 -m pytest tests` | L0/L1 | pass | `evidence/20261126_m0_design/pytest.txt` |
-| M1 unit and in-process L2 tests | `python3 -m pytest tests` | L1/L2 | pass (111 tests at the M1 snapshot; 218 current, 2026-11-30) | `evidence/20261126_m1_core/pytest.txt` |
+| M1 unit and in-process L2 tests | `python3 -m pytest tests` | L1/L2 | pass (111 tests at the M1 snapshot; 218 current, 2026-12-01) | `evidence/20261126_m1_core/pytest.txt` |
 | Contract pin (v0.6.0) | `pytest tests/test_contract.py` | L0 | pass | `capability.yaml`; `tests/test_contract.py` |
 | Status-only loopback | `pytest tests/test_status_only.py` | L1 | pass (3 tests; idle sample, no intent/stop route) | `tests/test_status_only.py`; `docs/STATUS_API.md` |
 | 2/5/6-DoF profile fixtures | `pytest tests/test_profile.py::test_2_5_6_dof_profiles_resolve` | L1 | pass | `evidence/20261126_m1_core/profiles.txt` |
@@ -134,7 +134,7 @@ hardware.
 
 | Role | Name | Date |
 |---|---|---|
-| Operator | JerichoCheng | 2026-11-30 |
+| Operator | JerichoCheng | 2026-12-01 |
 | M0 reviewer | independent review (Round 2 APPROVE WITH CHANGES) | 2026-11-26 |
 | M0 design approval | JerichoCheng | 2026-11-26 |
 | M1 code review | independent review (Round 2 APPROVE WITH CHANGES; final re-review pending) | 2026-11-26 |
