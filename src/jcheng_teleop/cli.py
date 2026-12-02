@@ -208,9 +208,16 @@ def main(argv: Sequence[str] | None = None) -> int:
             return not recorder.faulted
 
         runner.observer = _observe
+        runner.observer_required = True
     try:
         results = runner.run_ticks(ticks)
-    except (OSError, ValueError) as exc:
+    except KeyboardInterrupt:
+        session.close()
+        if recorder is not None:
+            recorder.close(outcome="aborted", outcome_source="automatic")
+        print("interrupted", file=sys.stderr)
+        return 130
+    except (OSError, ValueError, RuntimeError) as exc:
         session.close()
         if recorder is not None:
             recorder.close(outcome="aborted", outcome_source="automatic")
