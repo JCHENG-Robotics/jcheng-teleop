@@ -258,3 +258,19 @@ def test_b3qa05_stop_rejected_is_not_success(tmp_path) -> None:
     assert sent is True
     assert session.stop_accepted is False
     assert any(event.code == "SYSTEM_STOP_FAILED" for event in events)
+
+
+def test_b3qa04_session_close_second_exception_keeps_original(tmp_path) -> None:
+    resolved = write_resolved(tmp_path, joints=5)
+    session, gateway, clock = make_session(resolved)
+    source = ScriptedSource(
+        _samples(resolved), raise_at=3, exc=RuntimeError("original failure")
+    )
+    runner = TeleopRunner(session=session, source=source, clock=clock)
+
+    def broken_close() -> None:
+        raise RuntimeError("secondary close failure")
+
+    session.close = broken_close  # type: ignore[method-assign]
+    with pytest.raises(RuntimeError, match="original failure"):
+        runner.run_ticks(8)
