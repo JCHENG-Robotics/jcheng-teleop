@@ -5,8 +5,7 @@ from __future__ import annotations
 import pytest
 
 from jcheng_teleop.adapters.input.base import InputSource
-from jcheng_teleop.core.clock import ManualClock
-from jcheng_teleop.core.model import InputSample, Mode
+from jcheng_teleop.core.model import InputSample
 from jcheng_teleop.core.runner import TeleopRunner
 from jcheng_teleop.core.session import SessionState
 
