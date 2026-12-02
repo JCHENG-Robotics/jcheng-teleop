@@ -1,7 +1,9 @@
 # jcheng-teleop roadmap
 
-> Status: **v0.3.0** as of 2026-12-01, pin `jcheng-interfaces` v0.8.0. M0 design
-> is approved. The M1 ROS-free core and CLI are accepted at L1/in-process L2.
+> Status: **v0.3.0** as of 2026-12-02, pin `jcheng-interfaces` v0.8.0. M0 design
+> is approved. The M1 ROS-free core and CLI are accepted at L1/in-process L2;
+> the device-free D17 PICO input adapter and the T07 abnormal-exit/recorder-fault
+> stop-and-release path landed on 2026-12-02.
 > M2 is In progress; the system teleop intake, ROS runtime subscriber, teleop
 > ROS publisher (merged to `main`, Jazzy default) and test-only simulation
 > bridge exist. M3 has started: the capture core (provenance, non-blocking
@@ -42,7 +44,9 @@
 | Milestone | Scope | State | Exit criterion | Evidence |
 |---|---|---|---|---|
 | M0 | Admission, architecture, contract and dependency review, M1 plan | Complete (approved 2026-11-26) | Document set, research record, proposals, gate and review pass; operator approved; commit/tag remains an explicit request | `evidence/20261126_m0_design/` |
-| M1 | ROS-free deterministic core, virtual/keyboard/JSONL/gamepad mapping, profile mapping, safety state machine, in-process mock gateway | Complete (2026-11-26); L1/in-process L2 accepted | 111 tests at M1 acceptance (218 on current `main`); no DDS, device, recording or hardware | `evidence/20261126_m1_core/` |
+| M1 | ROS-free deterministic core, virtual/keyboard/JSONL/gamepad mapping, profile mapping, safety state machine, in-process mock gateway | Complete (2026-11-26); L1/in-process L2 accepted | 111 tests at M1 acceptance (243 on current `main`); no DDS, device, recording or hardware | `evidence/20261126_m1_core/` |
+| M1.7 | Device-free D17 PICO Cartesian input adapter (grip/trigger, hysteresis, re-anchor, workspace/step/speed caps, stale gap) | Complete, offline (2026-12-02) | 10 adapter tests; emits `CARTESIAN_TWIST` only, no IK/SDK/device | `src/jcheng_teleop/adapters/input/pico.py`; `docs/PICO-INPUT.md`; `tests/test_pico_input.py` |
+| M1.8 | T07 abnormal-exit and recorder-fault stop-and-release lifecycle | Complete, offline (2026-12-02) | One stop, recorded acceptance/confirmation, lease release, secondary-close failure preserved | `src/jcheng_teleop/core/session.py`, `runner.py`, `cli.py`; `tests/test_t07_lifecycle.py` |
 | M2 | System mock + simulation teleoperation across robot profiles | In progress (system intake + ROS subscriber + teleop publisher merged to `main`, Jazzy default / Humble compatibility + ArmPi/Gate-2/PiPER X mock L3 on canonical domain 42; PiPER X canonical profile pending) | Lease/deadman/preemption/stop proven end-to-end in mock and simulation; no hardware | `jcheng-system` `tests/test_teleop.py`; `docs/TELEOP-INTAKE.md` |
 | M3 | Episode capture, time synchronization, provenance and quality gate | In progress; the recorder, provenance gate, non-blocking writer, seal/verify, observation rows and the mock 30-episode/storage-fault drills are done. Media, a simulation/hardware capture set and action/observation time-sync validation remain | 30 complete episodes, 0 simulation-as-hardware labels, recorder cannot block stop | `evidence/20261126_m3_capture/`; `docs/DATA_COLLECTION.md` |
 | M4 | Offline replay, anomaly detection and LeRobot v3 export | In progress; input replay, command-payload/wire-projection replay, anomalies, basic metrics and benchmark JSONL export are implemented. LeRobot v3 export is blocked on the learning contract and the absolute-position action gap | Byte-identical replay; benchmark scores; LeRobot round-trip equality | `evidence/20261126_m4_replay/` |
