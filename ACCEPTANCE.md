@@ -1,10 +1,13 @@
 # Acceptance report — jcheng-teleop
 
-> Status: **pass** as of 2026-12-01 for the M0 design and the M1 ROS-free core
+> Status: **pass** as of 2026-12-02 for the M0 design and the M1 ROS-free core
 > (L1 / in-process L2). Version 0.3.0, pin `jcheng-interfaces` v0.8.0; commit
 > `ca5584b`, tag `v0.3.0`.
-> M1 is not hardware evidence; M2+ remains unverified. The current suite is 218
-> tests (111 at the M1 snapshot) and includes the post-M1 offline surfaces.
+> M1 is not hardware evidence; M2+ remains unverified. The current suite is 243
+> tests (111 at the M1 snapshot) and includes the post-M1 offline surfaces, the
+> D17 PICO input adapter and the T07 abnormal-exit/recorder-fault lifecycle.
+> The D17 adapter and T07 close path are offline/mock-tested only; no operator
+> device, recorder media or robot was opened.
 > Operator: JerichoCheng approved the M0 design on 2026-11-26. Reviewer:
 > independent design review Round 1 REJECT; Round 2 APPROVE WITH CHANGES, no
 > blockers. M1 code review is recorded separately.
@@ -37,7 +40,7 @@ hardware.
 |---|---|---|---|---|
 | Repository gate | `bash scripts/check_repo_gate.sh` | L0 | pass | `evidence/20261126_m1_core/gate.txt` |
 | M0 document tests | `python3 -m pytest tests` | L0/L1 | pass | `evidence/20261126_m0_design/pytest.txt` |
-| M1 unit and in-process L2 tests | `python3 -m pytest tests` | L1/L2 | pass (111 tests at the M1 snapshot; 218 current, 2026-12-01) | `evidence/20261126_m1_core/pytest.txt` |
+| M1 unit and in-process L2 tests | `python3 -m pytest tests` | L1/L2 | pass (111 tests at the M1 snapshot; 243 current, 2026-12-02) | `evidence/20261126_m1_core/pytest.txt` |
 | Contract pin (v0.8.0) | `pytest tests/test_contract.py` | L0 | pass | `capability.yaml`; `tests/test_contract.py` |
 | Status-only loopback | `pytest tests/test_status_only.py` | L1 | pass (3 tests; idle sample, no intent/stop route) | `tests/test_status_only.py`; `docs/STATUS_API.md` |
 | 2/5/6-DoF profile fixtures | `pytest tests/test_profile.py::test_2_5_6_dof_profiles_resolve` | L1 | pass | `evidence/20261126_m1_core/profiles.txt` |
@@ -85,6 +88,8 @@ hardware.
 | Shared authority has one source or explicit blend weights, records a reason on every transition, hands over on low confidence/fault and keeps the policy action on a correction | L1 | `tests/test_authority.py`; `core/authority.py` |
 | 30 × 60 s mock captures are valid with complete provenance and 0 label violations | L1 | `tools/capture_acceptance_drill.py`; `evidence/20261126_m3_capture/drills.txt` |
 | A storage write failure faults the recorder, sends a stop and stops the session; no tick is blocked | L1 | `tools/disk_full_drill.py`; `evidence/20261126_m3_capture/drills.txt` |
+| The D17 PICO adapter maps grip/trigger poses to a bounded `CARTESIAN_TWIST` with hysteresis, re-anchor, 5 cm workspace, 3 mm/5 cm/s caps, a 0.5 s stale gap and no IK/SDK/device access | L1 | `adapters/input/pico.py`; `tests/test_pico_input.py` (10 tests); `docs/PICO-INPUT.md` |
+| Abnormal exit and recorder faults request one stop, record stop acceptance/confirmation and release the lease; a secondary close failure remains fault evidence | L1/L2 | `core/session.py`, `core/runner.py`, `cli.py`; `tests/test_t07_lifecycle.py` |
 | No device, vendor topic, motion call, model weight or recording exists in the tree | L0 | `tests/test_no_hardware.py`; gate |
 
 ## 4. Not verified

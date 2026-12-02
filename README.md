@@ -1,10 +1,17 @@
 # jcheng-teleop
 **English** | [简体中文](README.zh-CN.md)
 
-> Status: **Experimental** as of 2026-12-01. Version 0.3.0, pin
-> `jcheng-interfaces` v0.8.0 (2026-12-01).
+> Status: **Experimental** as of 2026-12-02. Version 0.3.0, pin
+> `jcheng-interfaces` v0.8.0 (2026-12-02).
 > M0 design is approved. The M1 ROS-free core and CLI are implemented and
-> covered by L1 and in-process L2 tests; M1 is accepted at that level. M2 is
+> covered by L1 and in-process L2 tests; M1 is accepted at that level. The
+> device-free D17 PICO Cartesian input adapter landed on 2026-12-02: it maps
+> grip/trigger poses to a bounded `CARTESIAN_TWIST` with hysteresis,
+> re-anchor, workspace/step/speed caps and a stale-frame gap, and never runs
+> IK or opens a device. The T07 lifecycle closes cleanly on abnormal exit and
+> recorder faults: it sends one stop, records stop acceptance/confirmation,
+> releases the lease, and keeps a secondary close failure as fault evidence.
+> M2 is
 > In progress: the mock system intake/ROS subscriber and the teleop ROS
 > publisher have landed; ArmPi, Gate-2 and PiPER X mock L3 run through the
 > canonical domain-42 runtime with a domain-43 simulation bridge, and Jazzy and

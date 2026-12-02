@@ -6,6 +6,12 @@ All notable changes to this project are documented here. Format based on
 
 ## [Unreleased]
 
+- T07 abnormal-exit and recorder-fault lifecycle (2026-12-02): on an abnormal
+  exit or recorder fault the session requests exactly one stop, records
+  `stop_requested` / `stop_accepted` / `stop_confirmed` / `stop_error`,
+  releases the lease and preserves a secondary close failure as fault
+  evidence instead of masking it. A close-only runner failure also cleans up.
+  No new runtime surface; 309 lines of lifecycle tests. `tests/test_t07_lifecycle.py`.
 - D17 PICO input adapter (2026-12-02): `adapters/input/pico.py` maps a
   device-free `PicoSource` to `CARTESIAN_TWIST` samples with per-arm grip
   hysteresis, re-anchor, 5 cm workspace, 3 mm/speed caps, a 0.5 s stale-frame
