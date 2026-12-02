@@ -6,6 +6,12 @@ All notable changes to this project are documented here. Format based on
 
 ## [Unreleased]
 
+- Adopted `jcheng-interfaces` v0.8.0 (2026-12-02): the capability pin moves to
+  `>=0.8,<0.9` with the v0.8.0 contract hash in the manifest, tests, ROS status
+  surfaces and the supervised preflight default. v0.8.0 adds
+  `ControlLease.generation`, `SafetyState.safety_generation`/`stop_kind` and
+  `LEASE_GENERATION_STALE`; no teleop behaviour change. A stop or reset
+  invalidates older leases, so a resumed session must re-acquire.
 - Adopted `jcheng-interfaces` v0.7.0 (2026-12-02): the capability pin moves to
   `>=0.7,<0.8` with the v0.7.0 contract hash in the manifest, tests, ROS status
   surfaces and the supervised preflight default. v0.7.0 adds the `SERVO` kind

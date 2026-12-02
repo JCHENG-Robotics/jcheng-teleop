@@ -45,7 +45,7 @@ from .status_server import StatusServer
 # Default pin for the test-only publisher. Keep it in sync with capability.yaml;
 # tests/test_contract.py fails if the two diverge. Override with the ROS
 # parameter `contract_hash` when a different contract is under test.
-CONTRACT_HASH = "sha256:6919c4379548096dfa3b7e605d1ce1a79225f195e26a61b6cf1b9b14a7e2ebc0"
+CONTRACT_HASH = "sha256:bbaf1edc9142c928443609fb8845ef21c79d2d131cac4761ab5f24be7eb817e3"
 
 
 def _demo_samples(profile, *, duration_s: float, rate_hz: float) -> list[InputSample]:
