@@ -6,6 +6,11 @@ All notable changes to this project are documented here. Format based on
 
 ## [Unreleased]
 
+- D17 PICO input adapter (2026-12-02): `adapters/input/pico.py` maps a
+  device-free `PicoSource` to `CARTESIAN_TWIST` samples with per-arm grip
+  hysteresis, re-anchor, 5 cm workspace, 3 mm/speed caps, a 0.5 s stale-frame
+  gap and trigger-to-gripper. It never runs IK, imports a vendor SDK or opens a
+  device. 10 tests; full suite green. `docs/PICO-INPUT.md`.
 - Adopted `jcheng-interfaces` v0.8.0 (2026-12-02): the capability pin moves to
   `>=0.8,<0.9` with the v0.8.0 contract hash in the manifest, tests, ROS status
   surfaces and the supervised preflight default. v0.8.0 adds
