@@ -31,6 +31,7 @@ class TeleopRunner:
     results: list[TickResult] = field(default_factory=list)
     on_tick: Callable[[TickResult], None] | None = None
     observer: Observer | None = None
+    observer_required: bool = False
     observer_errors: int = 0
 
     def _observe(self, result: TickResult, sample: InputSample | None, now: int) -> bool:
@@ -41,7 +42,9 @@ class TeleopRunner:
             return self.observer(result, sample, now) is not False
         except Exception:
             self.observer_errors += 1
-            return True
+            # A safety-critical recorder must fault the session; a non-critical
+            # observer (telemetry/tracing) is counted and ignored.
+            return not self.observer_required
 
     def _stop(self, reason: str, now: int) -> TickResult:
         stop_sent, stop_events = self.session.stop(reason, system=True, now_ns=now)
@@ -64,8 +67,9 @@ class TeleopRunner:
             raise ValueError("ticks must be non-negative")
         if start_ns is not None:
             self.clock.set(start_ns)
-        self.source.open()
+        failure: BaseException | None = None
         try:
+            self.source.open()
             for _ in range(ticks):
                 now = self.clock.now_ns()
                 if self.stop_file is not None and Path(self.stop_file).exists():
@@ -93,9 +97,34 @@ class TeleopRunner:
                     self._stop("recorder_fault", now)
                     break
                 self.clock.advance(self.tick_ns)
+        except BaseException as exc:
+            # Any abnormal exit (RuntimeError, KeyboardInterrupt, gateway/source
+            # failure) stops the existing control path and releases the lease.
+            # Cleanup failures are suppressed so the original exception wins.
+            failure = exc
+            self._cleanup_after_failure("runner_exception")
+            raise
         finally:
-            self.source.close()
+            try:
+                self.source.close()
+            except BaseException:  # noqa: BLE001
+                # Never mask an original failure. A close-only failure still
+                # needs the same stop/session/lease cleanup before propagating.
+                if failure is None:
+                    self._cleanup_after_failure("runner_close_failure")
+                    raise
         return self.results
+
+    def _cleanup_after_failure(self, reason: str) -> None:
+        now = self.clock.now_ns()
+        try:
+            self.session.stop(reason, system=True, now_ns=now)
+        except BaseException:  # noqa: BLE001 - preserve the original failure
+            pass
+        try:
+            self.session.close()
+        except BaseException:  # noqa: BLE001 - preserve the original failure
+            pass
 
     def run_until(self, end_ns: int, *, start_ns: int | None = None) -> list[TickResult]:
         if start_ns is not None:
