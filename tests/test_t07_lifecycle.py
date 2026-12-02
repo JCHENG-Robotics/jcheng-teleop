@@ -13,15 +13,27 @@ from conftest import make_sample, make_session, write_resolved
 
 
 class ScriptedSource(InputSource):
-    def __init__(self, samples, *, raise_at: int, exc: BaseException) -> None:
+    def __init__(
+        self,
+        samples,
+        *,
+        raise_at: int,
+        exc: BaseException,
+        open_exc: BaseException | None = None,
+        close_exc: BaseException | None = None,
+    ) -> None:
         self.samples = list(samples)
         self.raise_at = raise_at
         self.exc = exc
+        self.open_exc = open_exc
+        self.close_exc = close_exc
         self.index = 0
         self.opened = False
         self.closed = False
 
     def open(self) -> None:
+        if self.open_exc is not None:
+            raise self.open_exc
         self.opened = True
 
     def poll(self, now_ns: int) -> InputSample | None:
@@ -35,6 +47,8 @@ class ScriptedSource(InputSource):
 
     def close(self) -> None:
         self.closed = True
+        if self.close_exc is not None:
+            raise self.close_exc
 
 
 def _samples(resolved, count: int = 8):
@@ -147,3 +161,100 @@ def test_tlp001_normal_completion_unchanged(tmp_path) -> None:
     assert len(seen) == 8
     assert runner.observer_errors == 0
     assert source.closed is True
+
+
+def test_b3qa04_source_open_failure_cleans_up(tmp_path) -> None:
+    resolved = write_resolved(tmp_path, joints=5)
+    session, gateway, clock = make_session(resolved)
+    source = ScriptedSource(
+        _samples(resolved),
+        raise_at=99,
+        exc=RuntimeError("unused"),
+        open_exc=RuntimeError("open failed"),
+    )
+    runner = TeleopRunner(session=session, source=source, clock=clock)
+    with pytest.raises(RuntimeError, match="open failed"):
+        runner.run_ticks(8)
+    assert source.closed is True
+    assert session.state in {SessionState.CLOSED, SessionState.FAULT}
+    assert not gateway.leases
+
+
+def test_b3qa04_close_failure_before_exception_is_not_hidden(tmp_path) -> None:
+    resolved = write_resolved(tmp_path, joints=5)
+    session, gateway, clock = make_session(resolved)
+    source = ScriptedSource(
+        _samples(resolved),
+        raise_at=99,
+        exc=RuntimeError("unused"),
+        close_exc=RuntimeError("close failed"),
+    )
+    runner = TeleopRunner(session=session, source=source, clock=clock)
+    with pytest.raises(RuntimeError, match="close failed"):
+        runner.run_ticks(8)
+
+
+def test_b3qa04_original_exception_survives_close_failure(tmp_path) -> None:
+    resolved = write_resolved(tmp_path, joints=5)
+    session, gateway, clock = make_session(resolved)
+    source = ScriptedSource(
+        _samples(resolved),
+        raise_at=3,
+        exc=RuntimeError("original poll failure"),
+        close_exc=RuntimeError("close failed"),
+    )
+    runner = TeleopRunner(session=session, source=source, clock=clock)
+    with pytest.raises(RuntimeError, match="original poll failure"):
+        runner.run_ticks(8)
+
+
+def test_b3qa05_release_failure_is_observable(tmp_path) -> None:
+    from jcheng_teleop.core.gateway import GatewayError
+
+    resolved = write_resolved(tmp_path, joints=5)
+    session, gateway, clock = make_session(resolved)
+
+    def broken_release(lease_id):  # type: ignore[no-untyped-def]
+        raise GatewayError("remote release failed")
+
+    gateway.release = broken_release  # type: ignore[method-assign]
+    source = ScriptedSource(
+        _samples(resolved), raise_at=3, exc=RuntimeError("boom")
+    )
+    runner = TeleopRunner(session=session, source=source, clock=clock)
+    with pytest.raises(RuntimeError, match="boom"):
+        runner.run_ticks(8)
+
+    assert session.lease is None
+    assert session.release_attempted is True
+    assert session.release_confirmed is False
+    assert session.release_error == "remote release failed"
+    assert session.release_failure_events
+    assert session.release_failure_events[0].code == "LEASE_RELEASE_FAILED"
+
+
+def test_b3qa05_stop_acceptance_is_distinct_from_confirmation(tmp_path) -> None:
+    resolved = write_resolved(tmp_path, joints=5)
+    session, gateway, clock = make_session(resolved)
+    source = ScriptedSource(_samples(resolved), raise_at=99, exc=RuntimeError("unused"))
+    runner = TeleopRunner(session=session, source=source, clock=clock)
+    runner.run_ticks(4)
+    sent, events = session.stop("test_stop", system=True)
+    assert sent is True
+    assert session.stop_requested is True
+    assert session.stop_accepted is True
+    assert session.stop_confirmed is None  # mock cannot prove physical stop
+    assert any(event.code == "SYSTEM_STOP" for event in events)
+
+
+def test_b3qa05_stop_rejected_is_not_success(tmp_path) -> None:
+    resolved = write_resolved(tmp_path, joints=5)
+    session, gateway, clock = make_session(resolved)
+    gateway.fail("stop_rejected")
+    source = ScriptedSource(_samples(resolved), raise_at=99, exc=RuntimeError("unused"))
+    runner = TeleopRunner(session=session, source=source, clock=clock)
+    runner.run_ticks(4)
+    sent, events = session.stop("test_stop", system=True)
+    assert sent is True
+    assert session.stop_accepted is False
+    assert any(event.code == "SYSTEM_STOP_FAILED" for event in events)

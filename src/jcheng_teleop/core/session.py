@@ -98,6 +98,15 @@ class TeleopSession:
         self._lease_error: str | None = None
         self._last_arrival_key: tuple[int, int, int] | None = None
         self._closed = False
+        self.stop_requested = False
+        self.stop_sent = False
+        self.stop_accepted: bool | None = None
+        self.stop_confirmed: bool | None = None
+        self.stop_error: str | None = None
+        self.release_attempted = False
+        self.release_confirmed: bool | None = None
+        self.release_error: str | None = None
+        self.release_failure_events: list[TeleopEvent] = []
 
     # ---- lifecycle ----
 
@@ -352,7 +361,7 @@ class TeleopSession:
         try:
             self.last_submitted_intent = intent
             result = self.gateway.submit(intent)
-        except GatewayError as exc:
+        except GatewayError:
             stop_sent, stop_events = self.stop("gateway_unavailable", system=True, now_ns=now)
             events.extend(stop_events)
             return TickResult(self.state, None, tuple(events), False, None, stop_sent)
@@ -384,6 +393,10 @@ class TeleopSession:
     ) -> tuple[bool, tuple[TeleopEvent, ...]]:
         now = self.clock.now_ns() if now_ns is None else int(now_ns)
         events: list[TeleopEvent] = []
+        self.stop_requested = True
+        self.stop_accepted = None
+        self.stop_confirmed = None
+        self.stop_error = None
         if self.state in {SessionState.CLOSED, SessionState.FAULT, SessionState.PREEMPTED} and not system:
             return False, tuple(events)
         if self.state in {SessionState.ACTIVE, SessionState.READY}:
@@ -402,8 +415,9 @@ class TeleopSession:
                 try:
                     result = self.gateway.submit(stop_intent)
                     stop_sent = result.outcome == "COMPLETED"
-                except GatewayError:
+                except GatewayError as exc:
                     stop_sent = False
+                    self.stop_error = str(exc)
                 if not stop_sent:
                     stop_failed = True
                     events.append(
@@ -420,6 +434,8 @@ class TeleopSession:
         if system or stop_failed:
             try:
                 stop_result = self.gateway.stop(reason)
+                self.stop_accepted = bool(stop_result.accepted)
+                self.stop_confirmed = stop_result.confirmed
                 if not stop_result.accepted:
                     events.append(
                         self._event(
@@ -436,7 +452,9 @@ class TeleopSession:
                             {"reason": reason, "accepted": True, "confirmed": stop_result.confirmed},
                         )
                     )
-            except GatewayError:
+            except GatewayError as exc:
+                self.stop_accepted = False
+                self.stop_error = str(exc)
                 events.append(self._event("SYSTEM_STOP_FAILED", Severity.FAULT, {"reason": reason}))
             self._release_lease()
             self.state = SessionState.FAULT
@@ -457,6 +475,7 @@ class TeleopSession:
         self.last_intent = None
         self._release_seen = False
         self._active_mode = None
+        self.stop_sent = stop_sent
         return stop_sent, tuple(events)
 
     def reset(self) -> tuple[TeleopEvent, ...]:
@@ -519,11 +538,26 @@ class TeleopSession:
         return value
 
     def _release_lease(self) -> None:
-        if self.lease is not None:
-            try:
-                self.gateway.release(self.lease.lease_id)
-            except GatewayError:
-                pass
+        if self.lease is None:
+            return
+        self.release_attempted = True
+        try:
+            self.gateway.release(self.lease.lease_id)
+            self.release_confirmed = True
+            self.release_error = None
+        except Exception as exc:  # noqa: BLE001 - remote state is unknown/failed
+            self.release_confirmed = False
+            self.release_error = str(exc)
+            self.release_failure_events.append(
+                self._event(
+                    "LEASE_RELEASE_FAILED",
+                    Severity.FAULT,
+                    {"lease_id": self.lease.lease_id, "error": str(exc)},
+                )
+            )
+        finally:
+            # The local reference is cleared, but release_confirmed=False keeps
+            # a failed/unknown remote release observable.
             self.lease = None
 
     def _lease_valid(self, now_ns: int | None = None) -> bool:

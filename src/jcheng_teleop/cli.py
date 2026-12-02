@@ -199,7 +199,10 @@ def main(argv: Sequence[str] | None = None) -> int:
                 Path(args.record), _capture_metadata(args, resolved, ticks=ticks)
             )
         except (OSError, ValueError) as exc:
-            session.close()
+            try:
+                session.close()
+            except Exception:  # noqa: BLE001 - keep the record error primary
+                pass
             print(f"record error: {exc}", file=sys.stderr)
             return 3
 
@@ -212,15 +215,27 @@ def main(argv: Sequence[str] | None = None) -> int:
     try:
         results = runner.run_ticks(ticks)
     except KeyboardInterrupt:
-        session.close()
+        try:
+            session.close()
+        except Exception:  # noqa: BLE001 - keep KeyboardInterrupt primary
+            pass
         if recorder is not None:
-            recorder.close(outcome="aborted", outcome_source="automatic")
+            try:
+                recorder.close(outcome="aborted", outcome_source="automatic")
+            except Exception:  # noqa: BLE001 - keep KeyboardInterrupt primary
+                pass
         print("interrupted", file=sys.stderr)
         return 130
     except (OSError, ValueError, RuntimeError) as exc:
-        session.close()
+        try:
+            session.close()
+        except Exception:  # noqa: BLE001 - keep the original error primary
+            pass
         if recorder is not None:
-            recorder.close(outcome="aborted", outcome_source="automatic")
+            try:
+                recorder.close(outcome="aborted", outcome_source="automatic")
+            except Exception:  # noqa: BLE001 - keep the original error primary
+                pass
         print(f"input error: {exc}", file=sys.stderr)
         return 3
     final_state = session.state

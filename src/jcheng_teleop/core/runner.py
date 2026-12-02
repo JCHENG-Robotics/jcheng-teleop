@@ -67,8 +67,9 @@ class TeleopRunner:
             raise ValueError("ticks must be non-negative")
         if start_ns is not None:
             self.clock.set(start_ns)
-        self.source.open()
+        failure: BaseException | None = None
         try:
+            self.source.open()
             for _ in range(ticks):
                 now = self.clock.now_ns()
                 if self.stop_file is not None and Path(self.stop_file).exists():
@@ -96,14 +97,20 @@ class TeleopRunner:
                     self._stop("recorder_fault", now)
                     break
                 self.clock.advance(self.tick_ns)
-        except BaseException:
+        except BaseException as exc:
             # Any abnormal exit (RuntimeError, KeyboardInterrupt, gateway/source
             # failure) stops the existing control path and releases the lease.
             # Cleanup failures are suppressed so the original exception wins.
+            failure = exc
             self._cleanup_after_failure("runner_exception")
             raise
         finally:
-            self.source.close()
+            try:
+                self.source.close()
+            except BaseException:  # noqa: BLE001
+                # Never mask an original failure; surface a close-only failure.
+                if failure is None:
+                    raise
         return self.results
 
     def _cleanup_after_failure(self, reason: str) -> None:
