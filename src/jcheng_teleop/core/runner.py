@@ -108,8 +108,10 @@ class TeleopRunner:
             try:
                 self.source.close()
             except BaseException:  # noqa: BLE001
-                # Never mask an original failure; surface a close-only failure.
+                # Never mask an original failure. A close-only failure still
+                # needs the same stop/session/lease cleanup before propagating.
                 if failure is None:
+                    self._cleanup_after_failure("runner_close_failure")
                     raise
         return self.results
 

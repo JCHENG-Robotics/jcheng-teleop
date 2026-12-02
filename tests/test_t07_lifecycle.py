@@ -274,3 +274,36 @@ def test_b3qa04_session_close_second_exception_keeps_original(tmp_path) -> None:
     session.close = broken_close  # type: ignore[method-assign]
     with pytest.raises(RuntimeError, match="original failure"):
         runner.run_ticks(8)
+
+
+def test_b3qa04r_close_only_failure_cleans_up(tmp_path) -> None:
+    resolved = write_resolved(tmp_path, joints=5)
+    session, gateway, clock = make_session(resolved)
+    source = ScriptedSource(
+        _samples(resolved),
+        raise_at=99,
+        exc=RuntimeError("unused"),
+        close_exc=RuntimeError("close-only failure"),
+    )
+    runner = TeleopRunner(session=session, source=source, clock=clock)
+    observed: dict[str, object] = {}
+    original_close = source.close
+
+    def probe_close() -> None:
+        observed["state"] = session.state
+        observed["lease"] = session.lease
+        original_close()
+
+    source.close = probe_close  # type: ignore[method-assign]
+
+    with pytest.raises(RuntimeError, match="close-only failure"):
+        runner.run_ticks(6)
+
+    assert observed["state"] is SessionState.ACTIVE
+    assert observed["lease"] is not None
+
+    assert session.state in {SessionState.CLOSED, SessionState.FAULT}
+    assert session.lease is None
+    assert not gateway.leases
+    assert gateway.stop_requests
+    assert session.stop_requested is True
