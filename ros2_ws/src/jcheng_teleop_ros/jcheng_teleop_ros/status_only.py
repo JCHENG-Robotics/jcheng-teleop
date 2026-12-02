@@ -23,7 +23,7 @@ from .status import status_payload
 from .status_server import StatusServer
 
 CONTRACT_HASH = (
-    "sha256:60e9afd29a19fcc67318350b92287a38aca8ec26da2e4d7a7f4e800eacef48cb"
+    "sha256:6919c4379548096dfa3b7e605d1ce1a79225f195e26a61b6cf1b9b14a7e2ebc0"
 )
 LIMITATIONS = [
     "read-only status; no lease, intent or motion authority",

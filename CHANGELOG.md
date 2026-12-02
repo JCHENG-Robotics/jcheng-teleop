@@ -6,6 +6,11 @@ All notable changes to this project are documented here. Format based on
 
 ## [Unreleased]
 
+- Adopted `jcheng-interfaces` v0.7.0 (2026-12-02): the capability pin moves
+  to `>=0.7,<0.8` with the v0.7.0 contract hash in the manifest, tests, the
+  supervised preflight default and the ROS status/publisher hash. v0.7.0 adds
+  SERVO and optional `ethernet_arm` backend/impedance profile fields; the
+  teleop manifest stays `offline` until the M2 runtime is admitted.
 - Adopted `jcheng-interfaces` v0.6.0 (2026-12-01): the capability pin moves
   to `>=0.6,<0.7` with the v0.6.0 contract hash in the manifest, tests and the
   supervised preflight default. v0.6.0 adds the `ethernet_arm` kind to
