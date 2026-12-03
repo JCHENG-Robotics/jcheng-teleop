@@ -6,6 +6,8 @@ All notable changes to this project are documented here. Format based on
 
 ## [Unreleased]
 
+## [0.4.0] — 2026-12-03
+
 - T07 abnormal-exit and recorder-fault lifecycle (2026-12-02): on an abnormal
   exit or recorder fault the session requests exactly one stop, records
   `stop_requested` / `stop_accepted` / `stop_confirmed` / `stop_error`,

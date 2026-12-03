@@ -1,7 +1,7 @@
 # jcheng-teleop
 **English** | [简体中文](README.zh-CN.md)
 
-> Status: **Experimental** as of 2026-12-02. Version 0.3.0, pin
+> Status: **Experimental** as of 2026-12-03. Version 0.4.0 release candidate, pin
 > `jcheng-interfaces` v0.8.0 (2026-12-02).
 > M0 design is approved. The M1 ROS-free core and CLI are implemented and
 > covered by L1 and in-process L2 tests; M1 is accepted at that level. The
