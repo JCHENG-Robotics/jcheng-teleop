@@ -1,8 +1,8 @@
 # jcheng-teleop
 **简体中文** | [English](README.md)
 
-> 状态：**实验性**，2026-12-02。版本 0.3.0，pin `jcheng-interfaces` v0.8.0
-> （2026-12-02）。
+> 状态：**实验性**，2026-12-03。版本 0.4.0 release candidate，pin
+> `jcheng-interfaces` v0.8.0（2026-12-02）。
 > M0 设计已批准；M1 的 ROS-free 核心与 CLI 已实现，并有 L1 与进程内 L2 测试；
 > M1 已在 L1/进程内 L2 层面验收；无设备的 D17 PICO 笛卡尔输入适配器于
 > 2026-12-02 落地：把 grip/trigger 位姿映射为有界的 `CARTESIAN_TWIST`（滞回、
