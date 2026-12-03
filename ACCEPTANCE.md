@@ -1,7 +1,7 @@
 # Acceptance report — jcheng-teleop
 
 > Status: **pass** as of 2026-12-02 for the M0 design and the M1 ROS-free core
-> (L1 / in-process L2). Version 0.3.0, pin `jcheng-interfaces` v0.8.0; commit
+> (L1 / in-process L2). Version 0.4.0 release candidate, pin `jcheng-interfaces` v0.8.0; commit
 > `ca5584b`, tag `v0.3.0`.
 > M1 is not hardware evidence; M2+ remains unverified. The current suite is 243
 > tests (111 at the M1 snapshot) and includes the post-M1 offline surfaces, the
