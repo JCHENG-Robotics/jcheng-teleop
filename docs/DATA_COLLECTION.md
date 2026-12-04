@@ -296,7 +296,8 @@ When the contracts are frozen, the mapping is:
 
 LeRobot v3.0 export:
 
-- `lerobot==0.7.0` is the learning-side pin; teleop does not import LeRobot.
+- `lerobot` 0.7.1 (git commit `712d75a8`) is the learning-side pin; teleop does
+  not import LeRobot.
 - `meta/info.json` keeps the standard fields; JCHENG-specific provenance goes
   in a sidecar (`jcheng/export.json`, `jcheng/provenance.json`) because LeRobot
   may drop unknown fields.
