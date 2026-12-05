@@ -6,6 +6,13 @@ All notable changes to this project are documented here. Format based on
 
 ## [Unreleased]
 
+### Changed
+
+- Learning-side LeRobot pin tracked at 0.7.1 (2026-12-04): `docs/DATA_COLLECTION.md`
+  records `lerobot` 0.7.1 (git commit `712d75a8`) as the learning-side pin,
+  replacing `lerobot==0.7.0`. Teleop still does not import LeRobot; this is a
+  documentation pin only, with no code, runtime or dependency change.
+
 ## [0.4.0] — 2026-12-03
 
 - T07 abnormal-exit and recorder-fault lifecycle (2026-12-02): on an abnormal

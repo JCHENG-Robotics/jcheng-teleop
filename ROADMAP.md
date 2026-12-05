@@ -1,6 +1,6 @@
 # jcheng-teleop roadmap
 
-> Status: **v0.4.0 release candidate** as of 2026-12-03, pin `jcheng-interfaces` v0.8.0. M0 design
+> Status: **v0.4.0 release candidate** as of 2026-12-06, pin `jcheng-interfaces` v0.8.0. M0 design
 > is approved. The M1 ROS-free core and CLI are accepted at L1/in-process L2;
 > the device-free D17 PICO input adapter and the T07 abnormal-exit/recorder-fault
 > stop-and-release path landed on 2026-12-02.
@@ -27,6 +27,7 @@
 | Item | State | Evidence |
 |---|---|---|
 | Repository admission (`capability.yaml`, L3) | Complete (2026-11-26); pin `jcheng-interfaces` `>=0.8,<0.9` (2026-12-01); `.github` taxonomy updated to v0.3.0; the `intent_source` class is admitted in interfaces 0.5.0, while the teleop manifest stays offline until M2 | `capability.yaml`; `tests/test_contract.py`; [docs/M2_CLOSEOUT.md](docs/M2_CLOSEOUT.md) |
+| Learning-side LeRobot pin | Documented only (2026-12-04): `docs/DATA_COLLECTION.md` records `lerobot` 0.7.1 (`712d75a8`); teleop does not import LeRobot | `docs/DATA_COLLECTION.md` |
 | M0 ecosystem audit, architecture, contract proposals | Complete (delivery/approved, 2026-11-26); Round 2 APPROVE WITH CHANGES; operator approved | `evidence/20261126_m0_design/`; [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) |
 | Research and dependency review | Complete (2026-11-26) | [docs/DEPENDENCY_REVIEW.md](docs/DEPENDENCY_REVIEW.md) |
 | ROS-free teleop core, virtual/keyboard/JSONL/gamepad mapping, CLI | Complete (2026-11-26); L1/in-process L2 accepted | `evidence/20261126_m1_core/`; `tests/` |

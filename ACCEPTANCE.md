@@ -1,6 +1,6 @@
 # Acceptance report — jcheng-teleop
 
-> Status: **pass** as of 2026-12-03 for the M0 design and the M1 ROS-free core
+> Status: **pass** as of 2026-12-06 for the M0 design and the M1 ROS-free core
 > (L1 / in-process L2). Version 0.4.0 release candidate, pin `jcheng-interfaces` v0.8.0; commit
 > `ca5584b`, tag `v0.3.0`.
 > M1 is not hardware evidence; M2+ remains unverified. The current suite is 243
@@ -40,8 +40,9 @@ hardware.
 |---|---|---|---|---|
 | Repository gate | `bash scripts/check_repo_gate.sh` | L0 | pass | `evidence/20261126_m1_core/gate.txt` |
 | M0 document tests | `python3 -m pytest tests` | L0/L1 | pass | `evidence/20261126_m0_design/pytest.txt` |
-| M1 unit and in-process L2 tests | `python3 -m pytest tests` | L1/L2 | pass (111 tests at the M1 snapshot; 243 current, 2026-12-02) | `evidence/20261126_m1_core/pytest.txt` |
+| M1 unit and in-process L2 tests | `python3 -m pytest tests` | L1/L2 | pass (111 tests at the M1 snapshot; 243 current, 2026-12-06) | `evidence/20261126_m1_core/pytest.txt` |
 | Contract pin (v0.8.0) | `pytest tests/test_contract.py` | L0 | pass | `capability.yaml`; `tests/test_contract.py` |
+| Learning-side LeRobot pin | `docs/DATA_COLLECTION.md` review | L0 | documented, no runtime gate — `lerobot` 0.7.1 (`712d75a8`); teleop does not import LeRobot | `docs/DATA_COLLECTION.md` |
 | Status-only loopback | `pytest tests/test_status_only.py` | L1 | pass (3 tests; idle sample, no intent/stop route) | `tests/test_status_only.py`; `docs/STATUS_API.md` |
 | 2/5/6-DoF profile fixtures | `pytest tests/test_profile.py::test_2_5_6_dof_profiles_resolve` | L1 | pass | `evidence/20261126_m1_core/profiles.txt` |
 | Deterministic trace | `pytest tests/test_runner_determinism.py`; CLI twice | L1/L2 | pass | `evidence/20261126_m1_core/determinism.txt`; `cli_trace_sha256.txt` |

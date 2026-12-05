@@ -1,7 +1,7 @@
 # jcheng-teleop
 **English** | [简体中文](README.zh-CN.md)
 
-> Status: **Experimental** as of 2026-12-03. Version 0.4.0 release candidate, pin
+> Status: **Experimental** as of 2026-12-06. Version 0.4.0 release candidate, pin
 > `jcheng-interfaces` v0.8.0 (2026-12-02).
 > M0 design is approved. The M1 ROS-free core and CLI are implemented and
 > covered by L1 and in-process L2 tests; M1 is accepted at that level. The
@@ -152,6 +152,7 @@ against an in-process mock gateway. Neither touches a robot or opens a device.
 | M2 ROS 2 intent publisher (mock) | Partially verified (Jazzy default, Humble compatibility build, 2026-11-28) | `ros2_ws/src/jcheng_teleop_ros/README.md`; `evidence/20261126_m2_ros/` |
 | Status-only loopback entry point (`jcheng_teleop_status`) | Verified (L1, 2026-11-27; 3 tests) | `docs/STATUS_API.md`; `tests/test_status_only.py` |
 | Contract pin `jcheng-interfaces` `>=0.8,<0.9` | Verified (L0, 2026-12-01) | `capability.yaml`; `tests/test_contract.py` |
+| Learning-side LeRobot pin | Documented only (L0, 2026-12-04): `lerobot` 0.7.1 (`712d75a8`); teleop does not import LeRobot | `docs/DATA_COLLECTION.md` |
 | Current suite (post-M1 surfaces included) | 218 tests pass (L0/L1, 2026-12-01) | `tests/`; `scripts/check_repo_gate.sh` |
 | Ecosystem audit and cross-repository contract gaps are recorded | Verified (L0, 2026-11-26) | [docs/INTEGRATION_CONTRACT.md](docs/INTEGRATION_CONTRACT.md); [docs/DEPENDENCY_REVIEW.md](docs/DEPENDENCY_REVIEW.md) |
 | Input conditioning, mapping, sessions and deadman behavior | Partially verified (L1, 2026-11-26; acceptance pending) | `tests/test_conditioning.py`, `test_deadman.py`, `test_session.py` |
