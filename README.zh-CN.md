@@ -1,8 +1,8 @@
 # jcheng-teleop
 **简体中文** | [English](README.md)
 
-> 状态：**实验性**，2026-12-06。版本 0.4.0 release candidate，pin
-> `jcheng-interfaces` v0.8.0（2026-12-02）。
+> 状态：**实验性**，2026-12-07。版本 0.4.0 release candidate，pin
+> `jcheng-interfaces` v0.9.0（2026-12-07）。
 > 学习侧的 LeRobot pin 已在 `docs/DATA_COLLECTION.md` 跟进到 0.7.1
 >（git commit `712d75a8`）；teleop 本身不导入 LeRobot，这只是文档 pin。
 > M0 设计已批准；M1 的 ROS-free 核心与 CLI 已实现，并有 L1 与进程内 L2 测试；
@@ -25,6 +25,10 @@ CAN Profile 与实机路径尚不存在，Gate-2 目前仅用于仿真。
 系统层始终是运动的唯一来源。遥操作只提出意图；网关、租约、运动仲裁器和安全
 监督器决定是否执行。本仓库不打开机器人设备、不发布厂商话题、不调用
 `ExecuteMotion`，也不发送舵机或电机命令。
+
+## 主线进展（2026-12-07）
+
+主线已在 [capability.yaml](capability.yaml) 中固定 `jcheng-interfaces` v0.9.0（`sha256:e2688e93…`，2026-12-07，[#27](https://github.com/JCHENG-Robotics/jcheng-teleop/pull/27)）。
 
 ## 范围与边界
 
