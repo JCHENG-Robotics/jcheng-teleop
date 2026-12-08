@@ -1,6 +1,6 @@
 # jcheng-teleop roadmap
 
-> Status: **v0.4.0 release candidate** as of 2026-12-06, pin `jcheng-interfaces` v0.8.0. M0 design
+> Status: **v0.4.0 release candidate** as of 2026-12-07, pin `jcheng-interfaces` v0.9.0. M0 design
 > is approved. The M1 ROS-free core and CLI are accepted at L1/in-process L2;
 > the device-free D17 PICO input adapter and the T07 abnormal-exit/recorder-fault
 > stop-and-release path landed on 2026-12-02.
@@ -21,6 +21,10 @@
 > device or hardware path exists in this repository. The full M0–M9 path is
 > recorded here so that later milestones are not redesigned around today's
 > mock-only system.
+
+## Main branch (2026-12-07)
+
+Main now pins `jcheng-interfaces` v0.9.0 (`sha256:e2688e93…`) in [capability.yaml](capability.yaml) ([#27](https://github.com/JCHENG-Robotics/jcheng-teleop/pull/27), 2026-12-07). Existing release and hardware evidence keeps its original scope.
 
 ## Current state
 

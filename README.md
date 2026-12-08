@@ -1,8 +1,8 @@
 # jcheng-teleop
 **English** | [简体中文](README.zh-CN.md)
 
-> Status: **Experimental** as of 2026-12-06. Version 0.4.0 release candidate, pin
-> `jcheng-interfaces` v0.8.0 (2026-12-02).
+> Status: **Experimental** as of 2026-12-07. Version 0.4.0 release candidate, pin
+> `jcheng-interfaces` v0.9.0 (2026-12-07).
 > M0 design is approved. The M1 ROS-free core and CLI are implemented and
 > covered by L1 and in-process L2 tests; M1 is accepted at that level. The
 > device-free D17 PICO Cartesian input adapter landed on 2026-12-02: it maps
@@ -56,6 +56,10 @@ The system layer remains the only origin of motion. Teleoperation proposes;
 the gateway, lease, motion arbiter and safety supervisor decide. This
 repository never opens a robot device, never publishes a vendor topic, never
 calls `ExecuteMotion` and never sends a servo or motor command.
+
+## Main branch (2026-12-07)
+
+Main now pins `jcheng-interfaces` v0.9.0 (`sha256:e2688e93…`) in [capability.yaml](capability.yaml) ([#27](https://github.com/JCHENG-Robotics/jcheng-teleop/pull/27), 2026-12-07).
 
 ## Scope and boundary
 
