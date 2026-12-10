@@ -8,6 +8,9 @@ All notable changes to this project are documented here. Format based on
 
 ### Changed
 
+- Documentation sync through 2026-12-10: README, roadmap and acceptance record
+  the v0.9.0 pin as the current baseline and the 2026-12-10 local gate and
+  suite results (243 tests). No code, dependency, runtime or evidence changed.
 - Interface pin moved to `jcheng-interfaces` v0.9.0 (`>=0.9,<0.10`, `sha256:e2688e93…`) for CMR-090.
 - Learning-side LeRobot pin tracked at 0.7.1 (2026-12-04): `docs/DATA_COLLECTION.md`
   records `lerobot` 0.7.1 (git commit `712d75a8`) as the learning-side pin,
