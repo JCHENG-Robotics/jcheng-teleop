@@ -1,7 +1,7 @@
 # jcheng-teleop
 **简体中文** | [English](README.md)
 
-> 状态：**实验性**，2026-12-07。版本 0.4.0 release candidate，pin
+> 状态：**实验性**，2026-12-10。版本 0.4.0 release candidate，pin
 > `jcheng-interfaces` v0.9.0（2026-12-07）。
 > 学习侧的 LeRobot pin 已在 `docs/DATA_COLLECTION.md` 跟进到 0.7.1
 >（git commit `712d75a8`）；teleop 本身不导入 LeRobot，这只是文档 pin。
@@ -25,6 +25,10 @@ CAN Profile 与实机路径尚不存在，Gate-2 目前仅用于仿真。
 系统层始终是运动的唯一来源。遥操作只提出意图；网关、租约、运动仲裁器和安全
 监督器决定是否执行。本仓库不打开机器人设备、不发布厂商话题、不调用
 `ExecuteMotion`，也不发送舵机或电机命令。
+
+## 主线进展（2026-12-10）
+
+2026-12-07 同步之后遥操作代码未变。主线继续固定 `jcheng-interfaces` v0.9.0（`sha256:e2688e93…`）与 0.4.0 release candidate；仓库门禁与 243 项测试在 2026-12-10 的 `origin/main` 树上本地通过。LeRobot 0.7.1 仍只是文档 pin，仓库内不存在真实设备、录制媒体或硬件路径。
 
 ## 主线进展（2026-12-07）
 
@@ -85,7 +89,7 @@ jcheng-teleop/
 
 - Python 3.10 或更高（CI 使用 3.12）；当前文档与门禁使用 `pytest` 7.4+ 和
   `PyYAML` 6.0+。CI 固定 `pytest==8.3.4` 与 `PyYAML==6.0.2`。
-- 契约 pin：`jcheng-interfaces` `>=0.8,<0.9`（哈希 `bbaf1edc…`），2026-12-01
+- 契约 pin：`jcheng-interfaces` `>=0.9,<0.10`（哈希 `e2688e93…`），2026-12-07
   采纳。`TeleopCommand` 的使用仍为预留/test-only。`intent_source` class 已在
   interfaces v0.5.0 中准入，但清单保持 `class: offline`，直到 M2 运行时被准入。
 - M0 不需要 ROS。M2 意图节点的默认工具链是 ROS 2 Jazzy，并在

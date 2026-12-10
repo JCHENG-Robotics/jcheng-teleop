@@ -1,6 +1,6 @@
 # jcheng-teleop roadmap
 
-> Status: **v0.4.0 release candidate** as of 2026-12-07, pin `jcheng-interfaces` v0.9.0. M0 design
+> Status: **v0.4.0 release candidate** as of 2026-12-10, pin `jcheng-interfaces` v0.9.0. M0 design
 > is approved. The M1 ROS-free core and CLI are accepted at L1/in-process L2;
 > the device-free D17 PICO input adapter and the T07 abnormal-exit/recorder-fault
 > stop-and-release path landed on 2026-12-02.
@@ -21,6 +21,10 @@
 > device or hardware path exists in this repository. The full M0–M9 path is
 > recorded here so that later milestones are not redesigned around today's
 > mock-only system.
+
+## Main branch (2026-12-10)
+
+No teleoperation code changed after the 2026-12-07 sync. Main retains the `jcheng-interfaces` v0.9.0 pin (`sha256:e2688e93…`) and the 0.4.0 release candidate; the repository gate and the 243-test suite pass locally on the 2026-12-10 `origin/main` tree. Existing release and hardware evidence keeps its original scope.
 
 ## Main branch (2026-12-07)
 
@@ -506,9 +510,9 @@ scope and contract; industrial claims wait for separate certification work.
 
 ## Dependencies
 
-- `jcheng-interfaces` `>=0.8,<0.9`; contract hash
-  `sha256:bbaf1edc9142c928443609fb8845ef21c79d2d131cac4761ab5f24be7eb817e3`
-  (adopted 2026-12-01). A later change requires a new tag, a regenerated
+- `jcheng-interfaces` `>=0.9,<0.10`; contract hash
+  `sha256:e2688e9370382127d5886f3d50bfae37caed244a1eb8ce24cf27e94be44cd74f`
+  (adopted 2026-12-07). A later change requires a new tag, a regenerated
   manifest and matching consumer updates.
 - `jcheng-system` gateway/lease/arbiter API `>=0.1,<0.2` as declared; the
   repository is currently `0.3.0-dev0`, so the range must be reconciled before
