@@ -11,15 +11,15 @@
 |---|---|
 | Input contract for absolute leader positions | Core `InputSample` already types `JOINT_POSITION`; the operator-side leader adapter emits it and the JSONL transport carries it. No leader device is opened in this repo. |
 | Supervised authorization record | Implemented: `jcheng.teleop.authorization.v1` (`src/jcheng_teleop/supervised/authorization.py`) |
-| Offline preflight | Implemented: `jcheng-teleop-preflight` validates the record against the profile/contract and reports blockers; it never contacts the system |
+| Offline preflight | Implemented: `jcheng-teleop-preflight` validates the record against the profile/contract; it never contacts the system |
 | Position/gripper wire intent | **Missing**: `TeleopCommand` v0.1 carries velocity only (P-001/B3) |
 | System streaming executor | **Missing**: `jcheng_vendor` serializes one joint per `JOINT_STEP`; the read-only probe found the vendor `ServosPosition` multi-servo vector, but no privileged bridge and no measured rate/interpolation (B2) |
-| Stop confirmation | **Missing**: `StopResult` has no confirmation field (R5/B9) |
+| Stop confirmation | The HTTP stop response carries `confirmation` and `physical_stop` since contract v0.2.0 (the ROS IDL does not); the physical stop itself stays `unverified` |
 | PiPER X canonical profile | **Missing**: `robot-profile.v1` cannot express a CAN arm (B4) |
 | e-stop / brake / encoder | **None on the platform**; the software stop is not an e-stop |
 
-`hardware_ready` is always false in a preflight report until the missing rows
-above are closed. A passing authorization is necessary, not sufficient.
+Preflight is offline, so it makes no readiness claim. A passing authorization is
+necessary, not sufficient: the system gateway still decides from live state.
 
 ## 2. Authorization record `jcheng.teleop.authorization.v1`
 
@@ -45,7 +45,8 @@ notes: low-speed single-joint supervised session
 Rules enforced (`validate`):
 
 - schema, session, operator, supervisor, authorization ref and checklist hash;
-- `operator_id != supervisor_id`; `workspace_clear` must be true;
+- `operator_id` and `supervisor_id` may be the same person; `workspace_clear`
+  must be true;
 - profile id/hash and contract hash must match the supplied profile and pin;
 - `joint_names` must equal the profile joint order exactly (order is safety
   relevant, not cosmetic);
@@ -69,16 +70,16 @@ PYTHONPATH=src python3 -m jcheng_teleop.supervised.cli \
   --now 2026-11-26T11:00:00+08:00
 ```
 
-Exit codes: 0 authorized (hardware still blocked), 1 refused, 2 config error.
-The JSON report contains the authorization hash, the session summary and the
-blocker list; it is evidence for the paperwork, not for motion.
+Exit codes: 0 authorized, 1 refused, 2 config error.
+The JSON report contains the authorization hash and the session summary; it is
+evidence for the paperwork, not for motion.
 
 ## 4. Session runbook (not executed)
 
-1. Operator and supervisor agree the scope; write the authorization record.
+1. Agree the scope (one person may hold both roles); write the authorization record.
 2. Run preflight; a refusal stops the session.
-3. Close the remaining blockers (wire v0.2, streaming executor, stop
-   confirmation). Do not start otherwise.
+3. Close the missing rows of section 1 that the session needs. Do not start
+   otherwise.
 4. Authorize the system session (`ArmSystem`), acquire a priority-40 arm lease,
    verify measured state, then run at the authorized velocity scope.
 5. Test the stop path first: deadman release within one tick, system abort

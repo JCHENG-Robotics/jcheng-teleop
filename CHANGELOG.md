@@ -8,6 +8,12 @@ All notable changes to this project are documented here. Format based on
 
 ### Changed
 
+- **2027-01-01 — One-person sessions.** A supervised authorization may name the
+  same person as operator and supervisor; both fields stay required. Preflight
+  drops the hard-coded blocker list and the constant `hardware_ready: false`
+  (`jcheng.teleop.preflight.v2`): it is offline and cannot know readiness.
+  Per-session authorization, the expiry window, scope and hash checks are
+  unchanged. No hardware was used.
 - Documentation sync through 2026-12-10: README, roadmap and acceptance record
   the v0.9.0 pin as the current baseline and the 2026-12-10 local gate and
   suite results (243 tests). No code, dependency, runtime or evidence changed.

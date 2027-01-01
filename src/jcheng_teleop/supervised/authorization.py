@@ -1,8 +1,8 @@
 """Supervised-session authorization record (M6).
 
 A hardware teleoperation session is only admissible with a separate, explicit,
-per-session authorization that names the operator, the supervisor, the
-workspace checklist, the robot profile, the contract and the exact motion
+per-session authorization that names the operator, the supervisor (the same
+person may hold both roles), the workspace checklist, the robot profile, the contract and the exact motion
 scope. This module validates that record offline; it never grants motion.
 
 The record is teleop-local (`jcheng.teleop.authorization.v1`). The system layer
@@ -136,8 +136,6 @@ class SupervisedAuthorization:
         _text(self.operator_id, "operator_id", problems)
         _text(self.supervisor_id, "supervisor_id", problems)
         _text(self.authorization_ref, "authorization_ref", problems)
-        if self.operator_id and self.supervisor_id and self.operator_id == self.supervisor_id:
-            problems.append("operator_id and supervisor_id must be different people")
         if not self.workspace_clear:
             problems.append("workspace_clear must be true")
         _sha256(self.checklist_hash, "checklist_hash", problems)

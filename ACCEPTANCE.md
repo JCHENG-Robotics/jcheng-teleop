@@ -86,8 +86,8 @@ hardware.
 | Input replay re-derives recorded actions byte-identically; tampering and missing inputs are findings | L1 | `tests/test_replay.py`; `evidence/20261126_m4_replay/` |
 | A capture with a `bus` label in a non-hardware environment, or non-monotonic time, is an anomaly error | L1 | `tests/test_replay.py`; `replay/anomaly.py` |
 | A benchmark export is one row per motion action with unique ids, and only a hardware capture maps to `data_source: recorded` | L1 | `tests/test_replay.py`; `export/benchmark.py` |
-| A supervised authorization must name different operator/supervisor, a clear workspace, exact profile joint order, a valid scope/velocity, matching profile/contract hashes and an unexpired timezone-aware window | L1 | `tests/test_supervised.py`; `supervised/authorization.py` |
-| Preflight never reports `hardware_ready: true`; it lists the streaming, wire, stop-confirmation, e-stop and profile blockers | L1 | `tests/test_supervised.py`; `supervised/preflight.py` |
+| A supervised authorization must name an operator and a supervisor (may be one person), a clear workspace, exact profile joint order, a valid scope/velocity, matching profile/contract hashes and an unexpired timezone-aware window | L1 | `tests/test_supervised.py`; `supervised/authorization.py` |
+| Preflight checks the paperwork only and makes no hardware-readiness claim | L1 | `tests/test_supervised.py`; `supervised/preflight.py` |
 | A correction episode requires policy identity, a prior capture and a policy action sequence; other source classes cannot carry correction fields | L1 | `tests/test_mixed_dataset.py`; `capture/provenance.py` |
 | A mixed-source index keeps per-episode environment/source labels, groups by source class, verifies capture hashes and resolves correction references | L1 | `tests/test_mixed_dataset.py`; `export/mixed.py` |
 | A base intent is rejected without a lease/deadman, outside the mobile limits, over 20 Hz, stale or with a duplicate sequence; the guard publishes nothing | L1 | `tests/test_base_intent.py`; `core/base.py` |

@@ -281,8 +281,8 @@ certified risk assessment.
   teleop must stop on the observed latch, not rely on lease invalidation.
 - The system has no command timestamp/seq window or deadman enforcement; the
   proposed intake must add them.
-- Stop confirmation is not implemented in the system (`StopResult` has no
-  confirmation field); teleop reports unknown.
+- The system's stop response reports `request_accepted` or `backend_confirmed`,
+  never a physical stop; without it teleop reports unknown.
 - Clock synchronization is host/robot dependent; there is no PTP guarantee.
 - Operator input device drivers are outside the repository; their failure
   behavior is only as good as the sample timeout.

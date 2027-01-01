@@ -12,7 +12,6 @@ import yaml
 
 from jcheng_teleop.core.profile import load_binding, load_profile, resolve_profile
 from jcheng_teleop.supervised import (
-    HARDWARE_BLOCKERS,
     SupervisedAuthorization,
     SupervisedError,
     run_preflight,
@@ -63,9 +62,16 @@ def test_valid_authorization_passes() -> None:
     _auth().validate(profile=_profile(), contract_hash=CONTRACT, now=NOW)
 
 
-def test_operator_and_supervisor_must_differ() -> None:
-    with pytest.raises(SupervisedError, match="different people"):
-        _auth(supervisor_id="operator-1").validate(
+def test_one_person_may_operate_and_supervise() -> None:
+    _auth(supervisor_id="operator-1").validate(
+        profile=_profile(), contract_hash=CONTRACT, now=NOW
+    )
+
+
+@pytest.mark.parametrize("field", ["operator_id", "supervisor_id", "authorization_ref"])
+def test_identity_fields_are_required(field: str) -> None:
+    with pytest.raises(SupervisedError, match=field):
+        _auth(**{field: " "}).validate(
             profile=_profile(), contract_hash=CONTRACT, now=NOW
         )
 
@@ -134,14 +140,11 @@ def test_profile_and_contract_mismatch_are_refused() -> None:
     assert "contract_hash" in joined
 
 
-def test_preflight_reports_blockers_and_never_hardware_ready() -> None:
+def test_preflight_reports_the_paperwork_and_claims_no_readiness() -> None:
     report = run_preflight(_auth(), _profile(), contract_hash=CONTRACT, now=NOW)
     payload = report.to_dict()
     assert payload["status"] == "authorized"
-    assert payload["hardware_ready"] is False
-    assert len(payload["blockers"]) == len(HARDWARE_BLOCKERS)
-    assert any("streaming executor" in item for item in payload["blockers"])
-    assert any("e-stop" in item for item in payload["blockers"])
+    assert "hardware_ready" not in payload
     assert payload["authorization_hash"].startswith("sha256:")
 
 
@@ -150,7 +153,6 @@ def test_preflight_refuses_a_bad_authorization() -> None:
         _auth(workspace_clear=False), _profile(), contract_hash=CONTRACT, now=NOW
     )
     assert report.status == "refused"
-    assert report.hardware_ready is False
     assert any("workspace_clear" in error for error in report.errors)
 
 
@@ -179,7 +181,6 @@ def test_cli_preflight_end_to_end(tmp_path: Path, capsys) -> None:
     assert code == 0, captured.out
     payload = json.loads(captured.out)
     assert payload["status"] == "authorized"
-    assert payload["hardware_ready"] is False
 
 
 def test_cli_refuses_an_expired_authorization(tmp_path: Path, capsys) -> None:

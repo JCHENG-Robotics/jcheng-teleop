@@ -1,6 +1,6 @@
 """`jcheng-teleop-preflight`: validate an M6 authorization offline.
 
-Exit codes: 0 = authorization consistent (hardware still blocked), 1 = refused,
+Exit codes: 0 = authorization consistent, 1 = refused,
 2 = configuration error. It opens no system, DDS, device or robot connection.
 """
 
@@ -16,7 +16,7 @@ from typing import Sequence
 import yaml
 
 from ..core.profile import load_binding, load_profile, resolve_profile
-from .authorization import SupervisedAuthorization, SupervisedError
+from .authorization import SupervisedAuthorization
 from .preflight import run_preflight
 
 PINNED_CONTRACT = "sha256:e2688e9370382127d5886f3d50bfae37caed244a1eb8ce24cf27e94be44cd74f"
