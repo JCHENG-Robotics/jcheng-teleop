@@ -148,5 +148,5 @@ CLI 只连接进程内 mock gateway；两者都不接触机器人，也不打开
 
 ## 许可证
 
-第三方与版权审查尚未完成；未添加 `LICENSE` 文件。详见
+MIT，见 [LICENSE](LICENSE)。第三方依赖保留各自的许可证，清单见
 [LICENSE-REVIEW.md](LICENSE-REVIEW.md)。

@@ -1,15 +1,14 @@
 # License review — jcheng-teleop
 
-> Status: **pending** as of 2026-11-26.
-> No `LICENSE` file exists. This repository follows the organization rule that
-> no license is added before the review is signed off
-> (`.github/docs/license-review.md`).
+> Status: original code and documentation are **MIT** (owner decision,
+> 2027-01-01); see [LICENSE](LICENSE). The third-party questions in section 4
+> remain open.
 
 ## 1. Current facts
 
 | Item | Fact |
 |---|---|
-| `LICENSE` file | none |
+| `LICENSE` file | MIT, `Copyright (c) 2026 Kewei (Jericho) Cheng` |
 | Code in v0.3.0 | Python package (ROS-free core, adapters, CLI), tests and a shell gate; no third-party code copied |
 | Runtime dependencies | `PyYAML` (MIT) |
 | Test dependencies | `pytest` (MIT), `PyYAML` (MIT) |
@@ -17,18 +16,14 @@
 | Recordings | outside the repository; each carries its own license |
 | Vendor code or assets | none copied |
 
-## 2. Decision recorded on 2026-11-26
+## 2. Decision
 
-The repository is created **without** a `LICENSE` file until the ecosystem
-review closes. Adding MIT now would pre-empt the organization decision.
+MIT covers this repository's original code and documentation. Two points were
+not decided with it:
 
-The review must decide before the ecosystem reaches v1.0:
-
-1. The copyright holder and year for new repositories.
-2. Whether MIT is the intended license for capability repositories.
-3. How operator input adapters and session records are licensed and surfaced;
-   they are not part of this repository.
-4. Whether a `THIRD_PARTY_NOTICES.md` is required once ROS 2 packages enter
+1. How operator input adapters and session records are licensed and surfaced;
+   they are not part of this repository and MIT does not cover them.
+2. Whether a `THIRD_PARTY_NOTICES.md` is required once ROS 2 packages enter
    the M2 runtime.
 
 ## 3. Third-party inventory (to verify at M1/M2)
@@ -46,11 +41,11 @@ The review must decide before the ecosystem reaches v1.0:
 
 ## 4. Open questions
 
-- [ ] Confirm the copyright holder and year.
-- [ ] Confirm MIT for this capability repository.
+- [x] Confirm the copyright holder and year — `Kewei (Jericho) Cheng`, 2026.
+- [x] Confirm MIT for this capability repository.
 - [ ] Define how the operator-side input adapter is licensed and recorded.
 - [ ] Decide the notice requirement for the ROS 2 runtime stack.
-- [ ] Record the ecosystem-wide decision in `.github/docs/license-review.md`.
+- [x] Record the ecosystem-wide decision in `.github/docs/license-review.md`.
 
 ## 5. Related
 

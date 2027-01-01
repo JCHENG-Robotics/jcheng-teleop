@@ -12,7 +12,7 @@ Each candidate is assessed for:
 1. **Problem fit** — does it solve a problem this repository actually has?
 2. **Architecture fit** — does it preserve the system layer as the only motion
    authority and the L3 boundary (`hardware_access: none`)?
-3. **License** — is reuse compatible with the open ecosystem license review?
+3. **License** — is reuse compatible with this repository's MIT license?
 4. **Operational cost** — runtime weight, ROS/RMW coupling, device access,
    maintenance and supply-chain surface.
 5. **Evidence** — is the claim from a primary source (paper, official docs,
@@ -250,15 +250,14 @@ Rules:
 - A new dependency needs a named problem, a license check, a maintenance
   check, a size/attack-surface note and a removal plan.
 
-## 5. Licenses and the open review
+## 5. Licenses
 
-All candidates above are permissive (Apache-2.0, MIT, BSD). The ecosystem has
-**no `LICENSE` file** in this repository until the organization review closes.
-That means:
+All candidates above are permissive (Apache-2.0, MIT, BSD), and this repository
+is MIT. That means:
 
 - adopting **ideas** is fine;
-- copying **code** is not approved, even from a permissive project, until the
-  review and copyright holder are settled;
+- copying **code**, even from a permissive project, needs its own review and the
+  upstream notice;
 - a future `THIRD_PARTY_NOTICES.md` is required if any code or notices are
   incorporated;
 - the operator-side adapter and capture data carry their own licenses and are

@@ -429,7 +429,7 @@ Links:
 | B7 | No measured state at teleop rate; `/joint_states` is a command cache | Capture truth and position mapping limited | Domain bridge or bus-read telemetry |
 | B8 | Preemption returns `LEASE_EXPIRED`; lease events not exposed | Operator cannot distinguish preemption | System fix or documented mapping |
 | B9 | Stop confirmation is additive in v0.2.0 (`confirmation`/`physical_stop`) | S2 is backend-confirmed only; S3 remains unverified | R5 contract + system fields; hardware still absent |
-| B10 | License review open; no `LICENSE` | Third-party code adoption blocked | Ecosystem review |
+| B10 | Closed: the repository is MIT | Third-party code still needs its own review and notice | None |
 | B11 | Capability `system_api` range (`>=0.1,<0.2`) does not match system `0.3.0-dev0` | Admission/contract handshake ambiguity | Reconcile at M2 |
 | B12 | Real hardware has no e-stop/brake/encoder | Residual risk cannot be eliminated | Supervised, low-speed scope only |
 | B13 | Domain 42 has no publisher authentication or DDS Security; `source` is self-declared and a lease id is bearer authority | A malicious/misconfigured L3 node could reuse a lease | Bind lease holder to a registered capability or add DDS Security; until then treat domain 42 as a trusted, isolated bus with an owner and no untrusted nodes |
