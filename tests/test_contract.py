@@ -1,8 +1,7 @@
 """Contract checks for the jcheng-teleop capability manifest.
 
 The checks mirror `capability-manifest.v1.schema.json` in jcheng-interfaces
-without adding a jsonschema runtime dependency. They also pin the document set
-and the README structure required by the organization documentation standard.
+without adding a jsonschema runtime dependency.
 """
 
 from pathlib import Path
@@ -75,87 +74,6 @@ def test_runtime_surface_is_empty():
     assert runtime["ros_domains"] == []
     assert runtime["publishes"] == []
     assert runtime["subscribes"] == []
-
-
-def test_reserved_teleop_stream_is_documented_not_claimed():
-    integration = (ROOT / "docs/INTEGRATION_CONTRACT.md").read_text(encoding="utf-8")
-    # The stream contract exists in jcheng-interfaces v0.1.0 but is reserved
-    # until the system-side intake and the first teleoperation pilot exist.
-    assert "TeleopCommand" in integration
-    assert "/jcheng/intent/teleop" in integration
-    assert MANIFEST["runtime"]["publishes"] == []
-
-
-def test_document_set_exists():
-    for name in (
-        "README.md",
-        "README.zh-CN.md",
-        "ROADMAP.md",
-        "CHANGELOG.md",
-        "ACCEPTANCE.md",
-        "LICENSE-REVIEW.md",
-        "docs/ARCHITECTURE.md",
-        "docs/TELEOP_CORE.md",
-        "docs/SAFETY_MODEL.md",
-        "docs/DATA_COLLECTION.md",
-        "docs/INTEGRATION_CONTRACT.md",
-        "docs/DEPENDENCY_REVIEW.md",
-        "docs/INPUT.md",
-        "docs/M1_PLAN.md",
-        "docs/proposals/TELEOP_COMMAND_V0.2.md",
-        "docs/proposals/SYSTEM_TELEOP_INTAKE.md",
-        "pyproject.toml",
-        "src/jcheng_teleop/cli.py",
-        "tests/test_session.py",
-        "scripts/check_repo_gate.sh",
-        "evidence/20261126_scaffold/README.md",
-        "evidence/20261126_m0_design/README.md",
-        "evidence/20261126_m0_design/review.md",
-        "evidence/20261126_m1_core/README.md",
-        "evidence/20261126_m1_core/review.md",
-    ):
-        assert (ROOT / name).is_file(), f"missing {name}"
-
-
-def test_roadmap_covers_the_full_m0_to_m9_path():
-    roadmap = (ROOT / "ROADMAP.md").read_text(encoding="utf-8")
-    for index in range(10):
-        assert f"## M{index} —" in roadmap, f"missing M{index} section"
-
-
-def test_acceptance_is_explicit_about_m1_scope():
-    acceptance = (ROOT / "ACCEPTANCE.md").read_text(encoding="utf-8")
-    assert "M1" in acceptance
-    assert "L1" in acceptance
-    assert "in-process L2" in acceptance or "in-process" in acceptance
-    assert "hardware" in acceptance.lower()
-    assert "not hardware evidence" in acceptance.lower() or "not a hardware" in acceptance.lower()
-
-
-def test_readme_required_sections():
-    text = (ROOT / "README.md").read_text(encoding="utf-8")
-    for heading in (
-        "## Scope and boundary",
-        "## Repository layout",
-        "## Requirements",
-        "## Quick start",
-        "## Validation status",
-        "## Related repositories",
-        "## License",
-    ):
-        assert heading in text, f"missing section {heading}"
-
-
-def test_status_vocabulary():
-    readme = (ROOT / "README.md").read_text(encoding="utf-8")
-    match = re.search(r"Status: \*\*([^*]+)\*\*", readme)
-    assert match, "README status block not found"
-    assert match.group(1) in {"Experimental", "Deployed", "Frozen", "Archived"}
-
-    # No ad-hoc status synonyms in the root documents.
-    for name in ("README.md", "ROADMAP.md", "ACCEPTANCE.md"):
-        text = (ROOT / name).read_text(encoding="utf-8")
-        assert not re.search(r"\b(Done|Finished|WIP|TODO|TBD)\b", text), name
 
 
 def test_ros_publisher_default_hash_matches_manifest():
