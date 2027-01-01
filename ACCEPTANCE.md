@@ -139,7 +139,7 @@ hardware.
 - `jcheng.dataset.v1` is committed in `jcheng-learning` v0.2.0 but is still a
   learning-local contract, not registered in `jcheng-interfaces`.
 - The `.github` teleop admission change is on an unmerged branch.
-- No `LICENSE`; no third-party code was copied.
+- The repository is MIT; no third-party code was copied.
 
 ## 6. Sign-off
 
